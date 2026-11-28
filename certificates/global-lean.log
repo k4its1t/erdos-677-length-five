@@ -1,0 +1,11 @@
+ℹ [2/6] Replayed Erdos677LengthFive
+info: lean/Erdos677LengthFive.lean:1286:0: 'Erdos677LengthFive.lcm5_mul_defect' depends on axioms: [propext, Quot.sound]
+info: lean/Erdos677LengthFive.lean:1287:0: 'Erdos677LengthFive.no_disjoint_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Erdos677LengthFive.lean:1288:0: 'Erdos677LengthFive.collision_iff_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Erdos677LengthFive.lean:1289:0: 'Erdos677LengthFive.no_disjoint_collision_small_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4/6] Replayed Erdos677LengthFiveGlobal
+info: lean/Erdos677LengthFiveGlobal.lean:89:0: 'Erdos677LengthFiveGlobal.centered_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Erdos677LengthFiveGlobal.lean:90:0: 'Erdos677LengthFiveGlobal.sextic_from_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Erdos677LengthFiveGlobal.lean:91:0: 'Erdos677LengthFiveGlobal.collision_has_sextic_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: lean/Erdos677LengthFiveGlobal.lean:92:0: 'Erdos677LengthFiveGlobal.classify_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6 jobs).

@@ -1,0 +1,10 @@
+/.lake/
+/run/
+/.venv/
+/build/
+__pycache__/
+*.olean
+*.ilean
+*.aux
+*.out
+*.synctex.gz

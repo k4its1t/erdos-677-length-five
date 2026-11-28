@@ -1,0 +1,8 @@
+{"ratio": "4/3", "terms": 194537, "fractions_tested": 1361716, "exact_tests": 3, "equal_lcm_starts": [[14, 15]]}
+{"ratio": "3/2", "terms": 193858, "fractions_tested": 1356965, "exact_tests": 2, "equal_lcm_starts": [[9, 10]]}
+{"ratio": "2/1", "terms": 194673, "fractions_tested": 1362666, "exact_tests": 4, "equal_lcm_starts": [[4, 5]]}
+{"ratio": "3/1", "terms": 194096, "fractions_tested": 1358632, "exact_tests": 1, "equal_lcm_starts": []}
+{"ratio": "4/1", "terms": 194500, "fractions_tested": 1361456, "exact_tests": 0, "equal_lcm_starts": []}
+{"ratio": "6/1", "terms": 194164, "fractions_tested": 1359105, "exact_tests": 2, "equal_lcm_starts": [[0, 1]]}
+{"ratio": "12/1", "terms": 193845, "fractions_tested": 1356866, "exact_tests": 0, "equal_lcm_starts": []}
+All seven cases verified for n <= 10**100000, with no bound on m.

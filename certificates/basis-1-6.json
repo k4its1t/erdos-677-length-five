@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "stdout": "[ 1, 6 ]\n[ 0, 0, 0, 0, 0, 0 ]\ntrue true 1\n[ (x^2 - 1, -3*x + 18, 2), (x - 1, 3*x^3 - 18, 2), (x + 1, 3*x^3 - 18, 2), (x^2 \n    + 3*x + 2, 27*x + 48, 2), (x^2 - x - 2, -21*x, 2), (x^2 - 4/3*x, -24*x + 18,\n2) ]\n",
+  "exit_code": 0,
+  "truncated": false,
+  "magma": {
+    "version": "2.30-1",
+    "seed": 2499124478,
+    "time_sec": 39.81,
+    "memory": "129.59MB"
+  },
+  "warnings": []
+}

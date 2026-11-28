@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "stdout": "[ 2134, 1861, 4087, 2949 ]\n[ 3364, 7710, 3772, 4156, 4395, 8067 ]\n",
+  "exit_code": 0,
+  "truncated": false,
+  "magma": {
+    "version": "2.30-1",
+    "seed": 1779130946,
+    "time_sec": 0.7,
+    "memory": "83.16MB"
+  },
+  "warnings": []
+}

@@ -1,0 +1,7 @@
+(3, 4) absolutely simple (19, x^4 + 4*x^3 + 36*x^2 + 76*x + 361) torsion orders {13: 320, 17: 483, 19: 478, 23: 705}
+(2, 3) absolutely simple (11, x^4 + 5*x^3 + 15*x^2 + 55*x + 121) torsion orders {7: 143, 13: 240, 17: 483, 19: 592}
+(1, 2) absolutely simple (13, x^4 + 7*x^3 + 33*x^2 + 91*x + 169) torsion orders {7: 143, 13: 301, 17: 372}
+(1, 3) absolutely simple (11, x^4 + 5*x^3 + 15*x^2 + 55*x + 121) torsion orders {7: 143, 13: 320, 17: 471}
+(1, 4) absolutely simple (11, x^4 + 5*x^3 + 15*x^2 + 55*x + 121) torsion orders {7: 143, 13: 320, 17: 624, 19: 478, 23: 754, 29: 1005}
+(1, 6) absolutely simple (13, x^4 + 7*x^3 + 33*x^2 + 91*x + 169) torsion orders {13: 301, 17: 471, 19: 589}
+(1, 12) absolutely simple (19, x^4 + 9*x^3 + 50*x^2 + 171*x + 361) torsion orders {7: 143, 17: 483, 19: 592}

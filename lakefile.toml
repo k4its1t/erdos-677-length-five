@@ -1,0 +1,8 @@
+name = "erdos677-length-five"
+version = "0.1.0"
+defaultTargets = ["Erdos677"]
+
+[[lean_lib]]
+name = "Erdos677"
+srcDir = "lean"
+roots = ["Erdos677LengthFive", "Erdos677LengthFiveGlobal"]
