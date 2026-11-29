@@ -1,0 +1,4 @@
+{"ratio": "12/1", "degree": 967, "terms": 2854, "coefficient_bits": 45784, "cutoff_bits": 100434}
+{"ratio": "4/3", "degree": 967, "terms": 2854, "coefficient_bits": 37820, "cutoff_bits": 85455}
+{"ratio": "15/4", "degree": 967, "terms": 2854, "coefficient_bits": 42419, "cutoff_bits": 94904}
+{"ratio": "12/5", "degree": 967, "terms": 2854, "coefficient_bits": 42822, "cutoff_bits": 95902}

@@ -1,0 +1,249 @@
+\section{Uniform restrictions for arbitrary length}\label{sec:uniform}
+
+In this section consider the one-sided condition $m\ge n+k$ and
+$M_k(m)\mid M_k(n)$. Let $\mathcal E$ denote the set of later starts $m$
+for which it holds at some length $k$. All implied constants are absolute
+unless dependence is indicated.
+
+\begin{theorem}[Prime separation]\label{thm:prime-uniform}
+For all sufficiently large $k$, the one-sided condition fails in the range
+\[
+ m\le\exp\!\left(2^{-17}\frac{(\log k)^{3/2}}{\sqrt{\log\log k}}\right).
+\]
+In particular it fails for $m\le k^A$ at all sufficiently large $k$,
+for any fixed $A>0$.
+\end{theorem}
+
+\begin{proof}
+The later block is prime-free. The theorem of Baker, Harman, and Pintz
+\cite{bhp} gives $k\ll m^{21/40}$, so $m/k\ge k^{4/5}$ and $n\ge m/8$
+eventually, using \eqref{eq:transport-div}. Thus for every fixed integer
+frequency $(h,l)\ne(0,0)$ there is $\sigma>0$ such that
+$|hn+lm|\ge k^{1+\sigma}$. Same-sign and single-term forms are immediate.
+For mixed signs write the form as $rn-sm$ up to an overall integer
+factor, with $r,s$ positive and coprime. If $r<s$ its size is at least
+$m$. For $r\ge s$, Theorem~\ref{thm:transport-affine} gives the bound for
+the centered form.
+The centered and uncentered forms differ by $O_{h,l}(k)$.
+
+Write $e(t)=\exp(2\pi i t)$ and $\ell=\log k$. For fixed $\eta>0$,
+$N\ge k^{1/3}$ and $I\subset[N,2N]$, one has
+\begin{equation}\label{eq:reciprocal-int}
+ \left|\sum_{v\in I\cap\ZZ} e(U/v)\right|\ll_\eta N\ell^{-200}
+\end{equation}
+if $k^\eta\le F=|U|/N\le\exp(2^{-16}\ell^{3/2}/\sqrt{\log\ell})$,
+where it suffices to take $0<\eta\le1/4$. When $F\ge N^4$, apply
+\cite[Lemma~4.1 with parameter $2$]{singmaster} using
+$x^r|f^{(r)}(x)|/r!=|U|/x$ for $f(x)=U/x$. The bound is
+$O(N\exp(-2^{-18}(\log N)^3/(\log F)^2))$, which implies
+\eqref{eq:reciprocal-int}, since $2^{14}/27>200$.
+For $F<N^4$, intervals of length $Y_1\le N k^{-\eta/24}$ are trivial.
+On longer intervals the sixth derivative lies in absolute value between
+$\lambda=6!F/(2^7N^6)$ and $\Lambda=6!F/N^6$. The sixth-derivative
+estimate of \cite{arias} saves a positive power of $k$ because
+$\Lambda/(\lambda Y_1)\ll k^{-1/4}$,
+$\Lambda^2/\lambda\ll k^{-2/3}$, and $\lambda Y_1^6\gg k^{3\eta/4}$.
+
+For $T$ between $k^{1+\sigma}$ and the same upper bound as $F$, the
+corresponding prime sum is
+\begin{equation}\label{eq:reciprocal-prime}
+ \sum_{2k<p\le3k}(\log p)e(T/p)\ll_\sigma k\ell^{-90}.
+\end{equation}
+Here are the details of the passage to primes. Let $\Lambda$ be the
+von Mangoldt function and $\mu$ the M\"obius function. With cutoffs
+$U_0=V_0=\lfloor k^{1/4}\rfloor$, the convolution identity is
+\[
+ \Lambda=\Lambda_{\le U_0}+\mu_{\le V_0}*\log
+ -\mu_{\le V_0}*\Lambda_{\le U_0}*1
+ +\mu_{>V_0}*(\Lambda_{>U_0}*1).
+\]
+It follows from $\Lambda*1=\log$ and $\mu*1$ being the identity.
+The first term vanishes in the range of interest. The two middle
+terms have outer variable $u\le U_0V_0$ and inner range
+$(2k/u,3k/u]$. Apply \eqref{eq:reciprocal-int} with $N=2k/u$,
+$U=T/u$ and $\eta=\min(\sigma/4,1/4)$. Partial summation for a
+logarithm weight and summing the outer variable give $O(k\ell^{-198})$.
+For the last term use dyadic boxes $u\asymp M$, $v\asymp N$ with
+$M\le N$, $MN\asymp k$, $M\gg k^{1/4}$. Cauchy--Schwarz on the $v$ sum
+gives inner phases $T(1/u-1/u')/v$. Close pairs
+$|u-u'|\le M k^{-\sigma/2}$ have fraction $O(k^{-\sigma/2}+1/M)$.
+All other pairs satisfy \eqref{eq:reciprocal-int}, since
+$|T(1/u-1/u')|/N\asymp (|T|/k)|u-u'|/M$.
+The squared bound per box is thus
+$O(M^2N^2\ell^4(k^{-\sigma/2}+1/M+\ell^{-200}))$.
+Summing $O(\ell^2)$ boxes and removing higher prime powers proves
+\eqref{eq:reciprocal-prime}.
+
+Suppose a sequence violates the theorem. On the torus assign mass
+proportional to $\log p$ at $(\{n/p\},\{m/p\})$ for each $2k<p\le3k$.
+The total unnormalized mass is asymptotic to $k$. By
+\eqref{eq:reciprocal-prime} with $T=hn+lm$, all nonzero fixed Fourier
+coefficients tend to zero. The factor $2$ between the exponential
+cutoffs absorbs the fixed multiplier in $|T|\ll_{h,l}m$.
+The measures tend to uniform measure on the torus. Eventually some
+prime lies in the rectangle $(0,1/4)\times(3/4,7/8)$. Because
+$1/3\le k/p<1/2$, there is no multiple in the earlier block
+and there is one in the later block. This contradicts the divisibility.
+\end{proof}
+
+In particular $log k=O((\log m)^{2/3}(\log\log m)^{1/3})$ along
+candidate sequences with $k\to\infty$. This implies the weaker
+$k<m^{9/19}(\log m)^7$ and $k\ll\sqrt m/\log m$ length restrictions.
+Combining the former with $m-n>\sqrt{k(m+1)}/6$ in the case of equality
+\cite[Theorem~17]{danesh} gives
+$m-n\gg k^{14/9}/(\log k)^{133/18}$. Theorem~\ref{thm:transport-projection}
+supplies a different, direct separation bound.
+
+\subsection{Weight on subsets of the grid}
+
+For collision weights we may restrict to the maximal powers greater
+than $k$. Denote the remaining weights again by $W_{ij}$ in this
+subsection. The omitted product divides $\Lambda_k$, so their log
+total is at least $k(\log m-\log k)-O(k)$. For a set of cells $E$ write
+$w(E)=\sum_E\log W_{ij}$. We have
+\begin{equation}\label{eq:uniform-pairs}
+ w(E)\le\tfrac12|E|\log m+O(k+\log m)\qquad(k\to\infty).
+\end{equation}
+To prove this, write $(n+i)/(m+j)=s/r$ in lowest terms. All such
+fractions lie in an interval of length $J\le2k/m$. The earlier
+nonmultiples bound gives $r\ge R\gg\log m$. There are at most
+$1+JU^2$ distinct fractions with $r\le U$ by elementary spacing,
+and each represents at most $1+(k-1)/r$ cells. Summing by dyadic
+denominator ranges gives at most $k(2/R+8JU)+1+JU^2$ cells with
+$R\le r\le U$. Deleting $U=k$ costs $O(k+\log m)$ weight, since
+$k\ll\sqrt m/\log m$. Larger denominators occur in at most one cell
+per slope. Pair consecutive slopes in $E$ in increasing order.
+Each two-cell product divides the nonzero $2\times2$ determinant
+of the associated terms, of size equal to their slope gap times
+the product of the two later entries. For $t$ such pairs the
+gaps sum to at most $J$, so their product is bounded by
+$(8mk/t)^t$. Since $t\log(8k/t)=O(k)$, this proves
+\eqref{eq:uniform-pairs}. The same spacing argument is used in the
+finite enumerations and is formalized in \texttt{Erdos677Farey.lean}.
+
+Let $N$ be the number of nontrivial cells and $B_A,B_B$ the numbers
+of rows and columns with more than one. Applying
+\eqref{eq:uniform-pairs} to all nontrivial cells and to a row or column
+maximum gives respectively
+\[
+ \begin{aligned}
+ N&\ge2k(1-\log k/\log m)-O(1+k/\log m),\\
+ \min(B_A,B_B)&\ge k(1/2-\log k/\log m)-O(1+k/\log m).
+ \end{aligned}
+\]
+For stronger bounds on small subsets, use the monomials of total
+degree at most $d$ with $A_d=(d+1)(d+2)/2$ columns. An evaluation
+determinant at $Q=(-n,-m)$ and $A_d-1$ cells is divisible by
+their weight product, because each cell row agrees with the $Q$ row
+modulo its weight. Its absolute value is at most
+$A_d!\,m^d k^{d(d+1)(d+2)/3-d}$ by expansion.
+Greedily remove groups with nonzero determinants. The remaining
+cells and $Q$ lie on a curve of degree at most $d$. Nonlinear
+components have $O_d(k^{3/4})$ integral cells by Bombieri--Pila and
+B\'ezout \cite{bp}. Lines through $Q$ have $O(1+k/\log m)$ cells,
+and the weight on any other line is $O(\log m)$ by evaluating its
+integer linear equation at $Q$. Thus
+\begin{align}\label{eq:uniform-fixed-d}
+ w(E)\le{}&\frac{|E|}{A_d-1}
+    \left(d\log m+\left(d(d+1)(d+2)/3-d\right)\log k+\log(A_d!)\right)\notag\\
+ &+O_d((1+k^{3/4}+k/\log m)\log m).
+\end{align}
+For $k\to\infty$, $\log k=o(\log m)$ and $|E|\le Ck$, division by
+$k\log m$ followed by $d\to\infty$ gives $w(E)=o(k\log m)$ uniformly.
+Hence $N/k\to\infty$. Choosing a largest cell per row or column shows
+that all but $o(k)$ terms have all prime powers at most $m^\varepsilon$,
+for every fixed $\varepsilon>0$. Taking all nontrivial cells of every row
+or column with at most a fixed number of them shows that all but $o(k)$
+terms of both blocks have arbitrarily many distinct transport partners.
+
+\subsection{A quantitative count of candidate starts}
+
+\begin{theorem}\label{thm:uniform-count}
+There are absolute $c,C>0$ for which
+\[
+ |\mathcal E\cap[1,X]|\le C X
+ \exp\bigl(-c(\log X)^{1/6}(\log\log X)^{5/6}\bigr)
+\]
+for all sufficiently large $X$. In particular the bound is
+$O_A(X/(\log X)^A)$ for every fixed $A>0$.
+If $X\le m\le 2X$ and $k\ge(\log X)/32$, then at least $7k/8$ later terms
+have all prime powers bounded by
+\[
+ \exp\bigl(B_1(\log X)^{5/6}(\log\log X)^{1/6}\bigr)
+\]
+for an absolute $B_1$. At least half the terms in each block share
+distinct primes $>k$ with $\gg(\log X/\log\log X)^{1/6}$ distinct partners.
+\end{theorem}
+
+\begin{proof}
+Write $H=\log X$. For $k\le H/32$ there are at most $64^k$ ratios
+$P_k(m)/P_k(n)$ by \eqref{eq:ratio-budget} and \eqref{eq:transport-div}.
+In lowest terms $b/a>1$ their numerators divide $\Lambda_k/k$.
+There are no such ratios at $k=1,2$. Any rational irreducible factor
+of $aP_k(m)-bP_k(n)$ has degree at least three. Its top form gives a
+rational polynomial whose roots all have modulus $\alpha=(b/a)^{1/k}$.
+A factor of degree $e=1$ or $2$ would give $\alpha^e\in\QQ$ by the
+constant term. This forces $b$ to be a $k$th power if $k$ is odd or
+$e=1$, and a $(k/2)$th power otherwise. The exponent bound
+$v_p(b)\le\lfloor\log_2 k\rfloor<k/2$ for $k\ge6$, and
+$\Lambda_4/4=3$, exclude the even cases.
+Binyamini, Cluckers, and Novikov give
+$O(e^2 X^{1/e}(\log X)^\kappa)$ integral points for an absolutely
+irreducible plane factor of degree $e$ \cite[Theorem~2]{bcn}.
+A factor irreducible over $\QQ$ that splits geometrically contributes
+only $O(e^2)$ rational points by B\'ezout. Thus the short lengths
+contribute $O(H^{\kappa+3}X^{1/3+(\log64)/32})=O(X^{1/2})$ starts.
+The same reasoning at infinity gives finiteness at each fixed $k$
+from Siegel's theorem \cite{siegel}: any factor has at least three distinct
+smooth points at infinity because $aY^k-bX^k$ has simple roots there.
+
+For $k\ge H/32$, Theorem~\ref{thm:prime-uniform} gives
+$\log k\le C_0 H^{2/3}(\log H)^{1/3}$. Use the full weights
+of \eqref{eq:transport-grid}. Along a line through $Q$ with slope
+ratio $s/r$, the zero projection occurs on at most $1+k/r$ cells and
+each other projection has absolute value at most $2rk$. Therefore
+$k(H-\log k)\le 2rk\log4+(1+k/r)\log(3X)$. Here $r\ge2$ and $k\to\infty$,
+so $r\ge H/(8\log4)$ for all sufficiently large $X$. Each such line
+contains $O(1+k/H)$ cells.
+
+Take $d=\lfloor\eta(H/\log H)^{1/6}\rfloor$, with a sufficiently small
+absolute $\eta>0$ to make $d^2\log k\le H$. Apply the same evaluation
+determinants to any set of at most $k$ cells. The bound per cell in each
+nonzero determinant is $O(H/d+d\log k+\log d)=O(H/d)$ in logarithms.
+On the remaining curve, use the uniform point bound to count the
+nonlinear components by
+$O((\log k)^\kappa(d k^{1/2}+d^2 k^{1/3})+d^2)=o(k/d)$.
+The linear components through $Q$ contribute $O(d(1+k/H))=o(k/d)$
+cells and the other lines contribute $O(dH)=o(kH/d)$ log weight.
+Thus the total weight of any set of at most $k$ cells is at most
+$C_1 kH/d$ for an absolute $C_1$.
+
+Set $Y_1=\exp(8C_1 H/d)$, increasing $C_1$ to at least one. Picking one
+cell with weight $>Y_1$ per such column leaves at most $k/8$ selected.
+Since $Y_1>k$, any later term with a prime power $>Y_1$ would produce
+one of those columns. The same selection controls rows of transport
+weights. The loss of log product after discarding weights with base
+prime at most $k$ is at most
+$k\log k+\pi(k)\log(3X)+\log u=o(kH)$ in each block. Here the earlier
+block has the possible loss $\log u=O(k)$. Since $n\ge X/8$,
+all but $o(k)$ terms carry log weight at least $H/2$ in primes $>k$.
+Combined with the cell bound, at least half the positions in each
+block have $H/(2\log Y_1)=d/(16C_1)$ distinct partners via such primes.
+
+For each remaining later start choose one of its intervals $[m,m+k]$.
+A greedy disjoint selection in decreasing order of length covers all
+candidate starts by the concentric triple-length intervals. Each
+selected interval contains at least $k/2$ $Y_1$-smooth numbers. Thus
+there are at most $8\Psi(3X,Y_1)$ later starts, where $\Psi(x,y)$
+counts positive integers at most $x$ with all prime factors at most $y$.
+Let $v=\log(3X)/\log Y_1\asymp d$ and
+$\sigma=1-(\log v)/(2\log Y_1)\ge3/4$. Rankin's Euler product gives
+\[
+ \log\frac{\Psi(3X,Y_1)}{3X}
+ \le-\tfrac12 v\log v+O(1+\sqrt v\log\log Y_1)
+ \le-\tfrac14v\log v
+\]
+eventually, using $p^{1-\sigma}\le\sqrt v$ for $p\le Y_1$ and the
+prime reciprocal bound. This gives the claimed estimate in $[X,2X]$.
+Sum dyadically above $\sqrt X$ and bound the smaller range trivially.
+\end{proof}

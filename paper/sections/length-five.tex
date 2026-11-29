@@ -1,0 +1,745 @@
+\section{Length five}\label{sec:k5}
+
+We prove the four length-five rows of Theorem~\ref{thm:short}. The
+continued-fraction calculation covers every possible collision with
+$n\le B_0=10^{100000}$, with $m$ unrestricted. The abelian-logarithm
+calculation covers $n>B_0$. The identity for overlapping blocks is
+proved at arbitrary starts in the Lean development.
+
+\subsection{Product ratios and rational slopes}\label{sec:ratios}
+
+Set \(x=n+3\), \(y=m+3\) and
+\[
+   F(x)=x(x^2-1)(x^2-4),\qquad
+   D(x)=F(x)/M(x-3,5)\quad (x\in\ZZ,\ x\ge3).
+\]
+For a prime power \(q=p^j\), let \(c_q\) be the number of multiples
+of \(q\) in the block. The contribution to the \(p\)-adic valuation
+of \(D(x)\) from \(q\) is \(\max(c_q-1,0)\). The only possible
+contributions are \(q=2,3,4\). Their counts give
+\begin{equation}\label{eq:defect}
+ D(x)=2^{1+[2\mid x]+[x\equiv2\bmod4]}\,3^{[3\nmid x]} .
+\end{equation}
+Here \([S]\) is \(1\) if the statement \(S\) holds and \(0\)
+otherwise. In order of \(n\bmod 12\), the values of \(D(n+3)\) are
+\[
+   2,\ 12,\ 6,\ 8,\ 6,\ 12,\ 2,\ 24,\ 6,\ 4,\ 6,\ 24 .
+\]
+
+\begin{lemma}\label{lem:reduce}
+Let \(3\le x<y\) be integers. Their blocks have the same LCM
+if and only if for some \((a,b)\) in
+\[
+ \mathcal S=\{(3,4),(2,3),(1,2),(1,3),(1,4),(1,6),(1,12)\}
+\]
+one has \(aF(y)=bF(x)\) and \(aD(y)=bD(x)\).
+\end{lemma}
+
+\begin{proof}
+Equality of LCMs is equivalent to
+\(F(y)/F(x)=D(y)/D(x)\). Since \(F\) is increasing on the given
+integers, this ratio exceeds \(1\). Enumerating the increasing
+ratios of the six possible defect values gives the reduced fractions
+\(b/a\) in the statement. The two equalities imply the required
+equality of quotients.
+\end{proof}
+
+\begin{lemma}\label{lem:slope}
+Suppose \((a,b)\in\mathcal S\), \(3\le x<y\), and
+\(aF(y)=bF(x)\). Put \(t=b/a\), \(\alpha=t^{1/5}\) and \(z=y/x\).
+Then \(1<z<\alpha<5/3\). For \(x\ge100\) one has
+\begin{equation}\label{eq:slope}
+       0<\alpha-z<\frac{11}{10x^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The ratio \(F(v)/v^5=(1-v^{-2})(1-4v^{-2})\) is positive and
+strictly increasing for \(v\ge3\), so \(z^5<t\). Also
+\(t\le 12<(5/3)^5\).
+The product equality expands to
+\[
+ \alpha^5-z^5=\frac{5(t-z^3)}{x^2}-\frac{4(t-z)}{x^4}.
+\]
+On dividing by \((\alpha^5-z^5)/(\alpha-z)\ge5z^4\) and using
+\(z>1\), we get \(\alpha-z<(t-1)/x^2\le11/x^2\).
+For \(x\ge100\) this gives \(z\ge(9989/10000)\alpha\). Since
+\(t-z^3\le \alpha^3(\alpha^2-1)+3\alpha^2(\alpha-z)\), the same
+division now gives
+\[
+ x^2(\alpha-z)
+ <\left(\frac{10000}{9989}\right)^4
+    \left(\frac{16}{15}+\frac{33}{10000}\right)<\frac{11}{10}.
+\]
+\end{proof}
+
+\subsection{The finite continued-fraction computation}\label{sec:finite}
+
+Write \(z=p/q\) in lowest terms, with \(q>0\), and \(x=hq\),
+\(y=hp\) for an integer \(h\ge1\). For \(x\ge100\),
+Lemma~\ref{lem:slope} shows \(|\alpha-p/q|<11/(10q^2)\).
+The Worley--Dujella theorem \cite[Theorem~1.1]{worley} makes
+\(p/q\) a convergent or gives a representation
+\[
+ (p,q)=u(p_{j+1},q_{j+1})\pm v(p_j,q_j)
+\]
+in consecutive convergents, with \(u,v>0\) and \(uv<22/10\).
+The possible pairs \((u,v)\) are \((1,1),(1,2),(2,1)\).
+We use the initial fictitious convergent \((p_{-1},q_{-1})=(1,0)\).
+
+For each ratio, the program certifies consecutive partial quotients
+by constructing rational bounds \(L<\alpha<U\). It checks the
+bounds by integer fifth powers and retains the partial quotients
+that agree in the continued fractions of \(L\) and \(U\).
+The denominator cutoff is \(B_0+3\). When \(q_{j-2}\) exceeds
+this cutoff, every combination of convergents with indices \(j,j+1\)
+and every later combination has denominator larger than the cutoff
+in absolute value. Indeed, the only possible denominator smaller
+than \(q_{j-1}\) is \(q_{j+1}-2q_j\). If the next partial quotient
+is \(1\), its absolute value is \(q_j-q_{j-1}\ge q_{j-2}\).
+If the partial quotient is at least \(2\), its absolute value is
+at least \(q_{j-1}\). The program requires that it reach the
+cutoff before the common prefix ends.
+
+For each retained slope put
+\[
+ A=bq^5-ap^5,\qquad B=bq^3-ap^3,\qquad C=bq-ap .
+\]
+An actual slope has \(A>0\) and must satisfy
+\begin{equation}\label{eq:hquad}
+       A h^4-5B h^2+4C=0 .
+\end{equation}
+A filter modulo \(12\) keeps a slope only if some \(h\bmod 12\)
+can satisfy both \eqref{eq:hquad} and \eqref{eq:defect} with the
+specified defect ratio. A further prime filter for \(\ell\nmid q\)
+requires a square residue \(U=(qh)^2\bmod\ell\) satisfying
+\eqref{eq:hquad} in the chart \(p/q\bmod\ell,\ q=1\), with
+\(U\) in place of \(h^2\). For \(\ell\mid q\) it retains all
+nonzero residues of \(p\), as required for a reduced slope.
+The final test uses the exact discriminant \(25B^2-16AC\), checks
+divisibility in the quadratic formula for \(h^2\), and checks
+that its positive value is a square. It verifies the defect ratio
+on the resulting integers. For \(3\le x<100\) we enumerate
+\(x<y<2x\), which covers all possibilities by Lemma~\ref{lem:slope}.
+
+\begin{proposition}\label{prop:finite}
+For \(0\le n<m\) with \(n\le B_0\), the LCM equalities are exactly
+the four in Theorem~\ref{thm:short}.
+\end{proposition}
+
+\begin{proof}
+The script \path{check_slopes.py} implements this exact enumeration.
+Table~\ref{tab:finite} records the
+full run at \(B_0\). The column of quadratic tests counts candidates
+in the continued-fraction step after the congruence filters.
+Each pair in the last column can also be verified by taking the
+LCMs directly.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}crrc@{}}
+\toprule
+\(b/a\)&Slopes examined&Quadratic tests&Equal-LCM starts \((n,m)\)\\
+\midrule
+\(4/3\)&\(1\,361\,716\)&3&\((14,15)\)\\
+\(3/2\)&\(1\,356\,965\)&2&\((9,10)\)\\
+\(2\)&\(1\,362\,666\)&4&\((4,5)\)\\
+\(3\)&\(1\,358\,632\)&1&\(\varnothing\)\\
+\(4\)&\(1\,361\,456\)&0&\(\varnothing\)\\
+\(6\)&\(1\,359\,105\)&2&\((0,1)\)\\
+\(12\)&\(1\,356\,866\)&0&\(\varnothing\)\\
+\bottomrule
+\end{tabular}
+\caption{Exact continued-fraction computation with earlier start
+at most \(10^{100000}\). The counts can include duplicate slopes.}
+\label{tab:finite}
+\end{table}
+
+\subsection{The seven curves and their Jacobians}\label{sec:jacobians}
+
+Fix \((a,b)\in\mathcal S\) and continue to use \(z=y/x\).
+Write
+\[
+ A(z)=az^5-b,\qquad B(z)=az^3-b,\qquad C(z)=az-b.
+\]
+The product equality becomes \(A(z)x^4-5B(z)x^2+4C(z)=0\).
+Set \(w=2A(z)x^2-5B(z)=5B(z)-8C(z)/x^2\). Then
+\begin{equation}\label{eq:sextic}
+ Q=(z,w)\in X(\QQ),\qquad
+ X:\ w^2=f(z)=9(az^3-b)^2+16abz(z^2-1)^2 .
+\end{equation}
+In fact \(f=25B^2-16AC\), the discriminant of the quadratic
+in \(x^2\). Each sextic is squarefree. We work with its smooth
+projective curve \(X\) and its Jacobian \(J\). Both points at infinity
+\(\infty^\pm\) are rational, with \(w/z^3\) tending to \(\pm3a\).
+Let \(Q_0=(0,3b)\) and write \(\iota(P)=[P-Q_0]\) for the
+Abel--Jacobi map. The algebraic point to which the large solutions
+approach is
+\begin{equation}\label{eq:target}
+ Q_*=(\alpha,5B(\alpha)),\qquad \alpha=(b/a)^{1/5}.
+\end{equation}
+It belongs to \(X(K)\) for \(K=\QQ(\alpha)\). Since the valuation
+of \(b/a\) at some prime is coprime to \(5\), the ramification
+index at that prime in \(K\) is divisible by \(5\). Thus
+\([K:\QQ]=5\) and \(\alpha\notin\QQ\).
+
+\begin{proposition}\label{prop:mw}
+For each pair in \(\mathcal S\), \(J\) is absolutely simple and
+\(J(K)_{\mathrm{tors}}=0\). The lists in
+\texttt{abelian\_log\_bound.py} are bases of \(J(\QQ)\), with the
+ranks in Table~\ref{tab:jacobians}.
+\end{proposition}
+
+\begin{proof}
+The finite-field calculations use primes of odd characteristic
+where \(f\) remains of degree six and squarefree, so these are
+primes of good reduction for \(X\) and \(J\). The code in
+\texttt{jacobian\_data.py} counts \(X(\FF_\ell)\) and
+\(X(\FF_{\ell^2})\) by quadratic characters and includes the
+two points at infinity. If \(s_e=\ell^e+1-\#X(\FF_{\ell^e})\),
+the Frobenius polynomial is
+\[
+ T^4-s_1T^3+\tfrac12(s_1^2-s_2)T^2-\ell s_1T+\ell^2 .
+\]
+At the simple-reduction prime in the table this polynomial is
+irreducible over \(\QQ\). Its roots have distinct \(j\)-th powers
+for every \(j\) with \(\varphi(j)\le24\), as checked by the
+characteristic polynomial of the \(j\)-th power of its companion
+matrix. This suffices since the splitting field has degree at most
+\(24\). A root-of-unity ratio would have order among these \(j\).
+The Frobenius polynomial over every finite extension of the residue
+field is therefore irreducible. A proper abelian subvariety would
+give a factorization over some such extension. It follows that
+the reduction is absolutely simple and hence that \(J\) is
+absolutely simple, by specialization of endomorphisms at good
+reduction.
+
+For each prime in the torsion column, \(az^5-b\) has a simple
+root in \(\FF_\ell\). Hensel's lemma embeds \(K\) in
+\(\QQ_\ell\), and reduction over \(\QQ_\ell\) injects the
+prime-to-\(\ell\) torsion into \(J(\FF_\ell)\). The orders are
+the Frobenius polynomials evaluated at \(1\). For any candidate
+prime torsion order \(p\), the gcd of the orders at the listed
+primes other than \(p\) is \(1\). This check also covers \(p\)
+outside the list, since then all the orders are available.
+
+We compute the full group over \(\QQ\) in Magma~2.30-1 \cite{magma}.
+The class-group proof bound is the Minkowski bound \cite{magmaclass}.
+The group call is \path{MordellWeilGroupGenus2}.
+They verify the two
+group-completion flags and the rank upper bound, and check the
+invariants of the output group. The preimages of the displayed
+generators map back to them and give a change-of-basis matrix of
+determinant \(\pm1\). For \(b/a=12\), the group computation uses
+the model
+\[
+   Y^2+(6X_1^3-9)Y=6X_1(4X_1^2-1)^2,\qquad
+   z=2X_1,\quad w=4(2Y+6X_1^3-9).
+\]
+The scripts and saved outputs specify the generators and the
+change of coordinates for every calculation.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}crrlr@{}}
+\toprule
+\(b/a\)&Rank \(r\)&Simple reduction&Primes for \(J(K)_{\rm tors}\)&\(d\)\\
+\midrule
+\(4/3\)&4&19&\(13,17,19,23\)&2000\\
+\(3/2\)&5&11&\(7,13,17,19\)&2600\\
+\(2\)&4&13&\(7,13,17\)&2000\\
+\(3\)&4&11&\(7,13,17\)&2000\\
+\(4\)&5&11&\(7,13,17,19,23,29\)&2600\\
+\(6\)&6&13&\(13,17,19\)&3200\\
+\(12\)&6&19&\(7,17,19\)&3200\\
+\bottomrule
+\end{tabular}
+\caption{Jacobian calculations and the coefficient exponents \(d\)
+used in Section~\ref{sec:gaudron}.}
+\label{tab:jacobians}
+\end{table}
+
+\subsection{Supplementary arithmetic certificates}
+
+Write $z=u/v$ in lowest terms. Substituting $(x,y)=(gv,gu)$ into
+the quadratic in $x^2$ gives $g^2\mid4(bv-au)$.
+Thus $x>10^{30}$ forces $v>2.8\cdot10^{19}$, using
+$g^2<44v$ since $1<z<\alpha$, $a\ge1$ and $b\le12$.
+For $a=3$, $b=4$, put $f_{\rm hom}(u,v)=v^6f(u/v)$. The norm
+identity is $9f_{\rm hom}=A_0^2+5B_0^2$, where
+\[
+ \begin{aligned}
+ A_0(u,v)&=27u^3+32u^2v-56uv^2-4v^3,\\
+ B_0(u,v)&=-20u^2v+8uv^2+16v^3.
+ \end{aligned}
+\]
+The associated B\'ezout identity is
+$v(80u+108v)A_0+(108u^2+317uv+162v^2)B_0=2160v^5$.
+
+The module \texttt{Erdos677CurveArithmetic.lean} verifies these
+identities and separate point-count and reduction data. In every
+branch it gives more rational points than the good-reduction
+Coleman bound for rank below two \cite{coleman}. It also verifies
+two ordinary, absolutely simple reductions with distinct real
+quadratic Frobenius fields. For these certifiable reductions the
+ordinary quartic simplicity test of \cite{howezhu} applies, and the
+real fields are given by the square-free parts of $c^2-4e+8p$, where
+the Frobenius quartic is $T^4+cT^3+eT^2+pcT+p^2$.
+The specialization embeddings of the Rosati-fixed endomorphisms
+into both quadratic fields give geometric N\'eron--Severi rank one.
+These geometric deductions use the cited theorems outside Lean.
+
+\subsection{Height estimates}\label{sec:heights}
+
+Let \(h_\kappa\) be the logarithmic projective height in the
+Cassels--Flynn Kummer coordinates for \eqref{eq:sextic}.
+The Kummer bundle \(2\Theta\) is rational and symmetric,
+inducing twice the canonical principal polarization. We use the
+normalization
+\[
+ \hhat(P)=\lim_{j\to\infty}4^{-j} h_\kappa(2^jP).
+\]
+All logarithms are natural. We need the following bounds for
+solutions and for the fixed target.
+
+\begin{lemma}\label{lem:kummer}
+For \(Q\) arising from \(3\le x<y\) as in \eqref{eq:sextic},
+\(h_\kappa(\iota(Q))\le3\log x+20\).
+For \(Q_*\) in \eqref{eq:target}, \(h_\kappa(\iota(Q_*))<30\).
+\end{lemma}
+
+\begin{proof}
+Represent \(\iota(Q)\) by
+\(Q+(0,-3b)-(\infty^++\infty^-)\). The standard Kummer coordinates
+\cite[Chapter~3]{casselsflynn} give
+\[
+ \kappa(\iota(Q))
+ =\left(1:z:0:\frac{18b^2+16abz+6bw}{z^2}\right).
+\]
+Multiplication by \(xy^2\) gives integral coordinates
+\[
+ \left(xy^2,\ y^3,\ 0,\
+       18b^2x^3+16abyx^2+6b\big(5(ay^3-bx^3)-8(ay-bx)\big)\right).
+\]
+Using \(y<(5/3)x\), \(a\le3\), \(b\le12\) and \(x\ge3\),
+each absolute value is at most \(e^{20}x^3\).
+For the target choose the coordinates
+\[
+ (\alpha^2:\alpha^3:0:-12b^2+16ab\alpha+30ab\alpha^3).
+\]
+They have height at most \(3h(\alpha)\) plus the logarithm of
+the maximum coefficient sum of the four polynomials.
+Here \(h(\alpha)=\frac15\log b\) and the maximum coefficient
+sum is at most \(12b^2+46ab\). This gives \(h_\kappa<30\).
+\end{proof}
+
+\begin{lemma}\label{lem:heightdiff}
+For the seven models,
+\[
+ \hhat(P)-h_\kappa(P)<20\quad(P\in J(\overline{\QQ})),\qquad
+ h_\kappa(P)-\hhat(P)<120\quad(P\in J(\QQ)).
+\]
+\end{lemma}
+
+\begin{proof}
+For \(f=\sum f_i z^i\), the duplication bound in
+\cite[Lemma~9.2]{vogler} gives
+\[
+   \hhat(P)-h_\kappa(P)
+   \le \bigl(4\log\max_i|f_i|+\log 2744\bigr)/3 <20 .
+\]
+For the other direction use the local corrections of
+Stoll \cite[Sections~7 and 10]{stoll} and M\"uller--Stoll
+\cite[Section~13]{muller}. The root enclosures give \(|r_i|<32\),
+\(|r_i-r_j|>1/16\) for \(i\ne j\), and \(f_6<2^7\).
+In the formulas \cite[(10.2)--(10.3)]{stoll}, bound the elementary
+symmetric functions of each set of three roots by \(2^7,2^{12},2^{15}\)
+in degrees \(1,2,3\), respectively. One can first use monic
+factors and then place \(f_6\) in one of the two cubic factors.
+For (10.3) the inverse cross resultant of the monic factors is
+at most \(16^9\). Upon introducing \(f_6\), the coefficients in
+the first three rows acquire a factor \(f_6^{-2}\) and those in
+the fourth row are unchanged. In the fourth row the sum of
+the absolute monic numerator terms is less than \(2^{60}\)
+by the displayed symmetric-function bounds. Thus the maximum
+of the coefficients in (10.3) is below \(2^{100}\).
+For (10.2) the coefficient of the Kummer equation can be
+discarded on the surface, and the remaining coefficients
+are below \(2^{40}\), even with the factor \(f_6\).
+The archimedean correction per duplication
+is at most
+\(\log 400+2\log(2^{100})+\log(2^{40})<180\).
+At finite places the total correction per duplication is bounded by
+\(\log(2^8|\operatorname{disc}f|)\). In fact the model
+discriminant is \(2^8\operatorname{disc}f\) and this bound suffices
+at every prime \cite[Remark~3.2]{muller}.
+There are \(15\) root differences, all of absolute value below
+\(64\), so the discriminant has absolute value below
+\((2^7)^{10}64^{30}=2^{250}\). The finite-place bound is therefore
+also below \(180\). The canonical-height correction sums these
+bounds with weights \(4^{-j-1}\) for \(j\ge0\), giving \(120\).
+\end{proof}
+
+\begin{proposition}\label{prop:gram}
+Write \(G_1,\ldots,G_r\) for the basis of \(J(\QQ)\).
+Each \(\hhat(G_i)<10\). For \(Q\) as in Lemma~\ref{lem:kummer},
+if \(\iota(Q)=\sum_{i=1}^r m_i G_i\), then
+\begin{equation}\label{eq:heightbound}
+        10^{-6}\sum_{i=1}^r m_i^2\le
+          \hhat(\iota(Q))\le3\log x+40.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For \(P=G_i\) or \(P=G_i+G_j\), the scripts
+\texttt{heights-*.m} give the bit length \(s\) of the maximum
+absolute primitive Kummer coordinate of \(2^6P\). By
+Lemma~\ref{lem:heightdiff},
+\[
+ 4^{-6}\big((s-1)\log2-120\big)
+ \le\hhat(P)
+ \le4^{-6}\big(s\log2+20\big).
+\]
+The interval evaluation of these bounds in
+\texttt{check\_height\_bounds.py} gives \(\hhat(G_i)<10\).
+It encloses the entries of the N\'eron--Tate matrix, taking the
+off-diagonal entry to be
+\(\big(\hhat(G_i+G_j)-\hhat(G_i)-\hhat(G_j)\big)/2\).
+Each leading principal minor of this matrix minus \(10^{-6}I\)
+has a strictly positive interval lower bound. Sylvester's
+criterion gives the lower bound in \eqref{eq:heightbound}.
+Lemma~\ref{lem:kummer} and the first bound of
+Lemma~\ref{lem:heightdiff} give the upper bound.
+\end{proof}
+
+\subsection{Real periods and small logarithms}\label{sec:periods}
+
+Use the differentials \(\omega=(dz/w,z\,dz/w)\). Integrals of
+\(\omega\) identify the complex tangent space of \(J\) with
+\(\CC^2\). We describe the period basis and the log representatives
+used by the certificate.
+
+\subsubsection{Period basis}
+
+Order the six roots of \(f\) by real part, using imaginary part to
+order a conjugate pair with equal real part. The interval tests
+verify these comparisons. The consecutive straight segments form
+an embedded path between the branch points. A segment lifts to a
+cycle by taking it on one sheet and returning on the other. The
+five cycles generate integral homology. Indeed the preimage of the
+path graph has six vertices and ten edges. Its complement consists
+of two disks. Attaching the disks gives one relation between
+the five cycles. At the leaf edge the two sides of either disk
+follow opposite lifts, since they pass around a single branch
+point. The relation has coefficient \(\pm1\) on that cycle.
+Dropping the last edge therefore gives an integral homology basis.
+Distinct cycles meet only when their two segments share a branch
+point. In the local square-root coordinate such a meeting gives
+at most one transverse intersection.
+
+Let \(\Pi\) be the real \(4\times4\) matrix whose columns are
+the four period vectors, writing real parts before imaginary
+parts. The enclosure at 512 bits gives
+\begin{equation}\label{eq:full-period}
+       |\det\Pi|>10^{-12},\qquad
+       \|\Pi^{-1}\|_{\max}<10^4,
+\end{equation}
+where the max norm here denotes the largest absolute matrix entry.
+To compute the real period lattice, apply complex conjugation
+to the four period vectors and express the result in the period
+basis. Its entries are integers, each isolated by its enclosure.
+The integral kernel of this matrix minus the identity gives
+the real periods. An exact Hermite normal form calculation
+with a verified unimodular change of basis gives the kernel.
+Let \(R\) be the \(2\times2\) real matrix of its basis. The
+enclosures give
+\begin{equation}\label{eq:real-period}
+       \|R\|_{\max}<10,\qquad \|R^{-1}\|_{\max}<100 .
+\end{equation}
+Only two of the first four edges need high-precision evaluation.
+For the other two, the interval checks show either that the
+edge is real with \(f<0\) in its interior, or that it joins
+conjugate roots with \(f>0\) at its real midpoint. In the
+first case \(w\) is purely imaginary. In the second, conjugation
+reverses the segment and preserves the sheet through the midpoint.
+In both cases the period is purely imaginary.
+
+The alternating form of \(2\Theta\), in this homology basis,
+has entries of absolute value at most \(2\). It gives the
+Hermitian norm by pairing a vector with its product by \(i\).
+By \eqref{eq:full-period}, the \(\ell^1\) norm of its real
+coordinates in the period basis is at most \(8\cdot10^4\) times
+its Euclidean norm in \(\CC^2\). Consequently
+\begin{equation}\label{eq:norm}
+    \norm{v}_{2\Theta}^2\le
+        2(8\cdot10^4)^2\norm{v}_2^2 .
+\end{equation}
+
+\subsubsection{Logarithms at the generators and target}
+
+If \(P\in J(\RR)\) and \(v\in\CC^2\) is a log of \(P\),
+then \(v+\bar v\) is a real log of \(2P\).
+For the basis points \(G_i\) and the target \(\iota(Q_*)\),
+choose these real lifts and use \(R\) to normalize them modulo
+\(\ZZ^2\). Denote the normalized vectors by
+\(\phi_1,\ldots,\phi_r,\phi_*\), each with absolute coordinates
+below \(2\). These representatives are computed from the
+Mumford divisors. In the even-degree model a basis divisor has the
+form \(P_1+P_2-(\infty^++\infty^-)\). For a Mumford first
+polynomial of degree one, the cubic coefficient of the second
+polynomial specifies the point at infinity completing the effective
+divisor. For \(b/a=12\), we map the divisors from the transformed
+model back to \eqref{eq:sextic} before integration.
+
+For an actual solution above \(B_0\), \(z<\alpha\) and
+\(C(z)<0\). Since \(\alpha>1.05\), on the real segment
+\([z,\alpha]\) one has
+\[
+ \sqrt{f(v)}\ge3|B(v)|\ge3b(1-\alpha^{-2})>1/2 .
+\]
+The expression \(w=5B(z)-8C(z)/x^2\) is negative for
+\(x>B_0\), since \(C(z)>-b\) and
+\(B(z)\le-b(1-\alpha^{-2})\). Thus \(Q,Q_*\) lie on the
+same negative real branch. Set
+\[
+        \ell=2\int_{Q_*}^{Q}\omega .
+\]
+This is a real log of \(2(\iota(Q)-\iota(Q_*))\).
+Lemma~\ref{lem:slope} and the integrand bound show
+\(\|\ell\|_2<10x^{-2}\). In particular,
+\begin{equation}\label{eq:small}
+    \norm{\ell}_{2\Theta}\le10^{12}x^{-2},\qquad
+    \norm{R^{-1}\ell}_2\le10^{12}x^{-2}.
+\end{equation}
+
+Write \(\iota(Q)=\sum_i m_iG_i\) and \(M=\max_i|m_i|\).
+The Abel--Jacobi map is injective and \(Q\ne Q_0\), so \(M\ge1\).
+The logarithm identity and the coordinate bounds give
+\begin{equation}\label{eq:logrelation}
+ R^{-1}\ell=\sum_{i=1}^r m_i\phi_i-\phi_*+\mathbf k,\qquad
+ \mathbf k\in\ZZ^2,\quad |k_j|\le(2r+3)M .
+\end{equation}
+The relation uses the full real period lattice computed above.
+
+\subsubsection{Interval integration}\label{subsec:quadrature}
+
+The evaluation follows the branch-point path method
+of \cite{molin}. On a segment with two branch endpoints, the
+factors at those endpoints give the weight
+\([t(1-t)]^{-1/2}\) for \(0\le t\le1\). The remaining
+linear factors admit square-root branches chosen by rotating
+each factor into a right half-plane. The code checks the
+endpoint inequalities, which imply the inequalities on the
+whole segment. For an Abel integral to a finite point, the
+sheet is fixed by its known \(w\)-value. A one-endpoint
+singularity is treated with the weight \(t^{-1/2}\)
+after orienting that piece from the branch point. Integrals on
+the real branch to infinity use the chart \(1/z\).
+
+The code bisects each segment until the smooth part of the
+integrand is a constant times \(C(t)=\prod_i(1+\lambda_i t)^{-1/2}\)
+with \(\rho=\max_i|\lambda_i|\le1/2\) on a normalized interval
+with \(|t|\le1\). There are at most six factors. Writing
+\(P(t)=\prod_i(1+\lambda_i t)\), the recurrence is given by
+\(2PC'+P'C=0\), \(C(0)=1\).
+If \(D\) is the polynomial of the computed midpoint coefficients
+up to order \(L-1\), the errors in these orders are the
+coefficients of
+\[
+ C(t)\int_0^t C(s)\big(2P(s)D'(s)+P'(s)D(s)\big)/2\,ds .
+\]
+This follows by solving the differential equation for \(D-C\)
+with initial value zero.
+At order \(j-1\) the residual is bounded by \(2j\) times
+the radius of the proposed \(j\)-th coefficient. Multiplication
+by \(C\) has coefficient \(\ell^1\) norm at most
+\((1-\rho)^{-3}\le8\). Integration divides the contribution
+from order \(j-1\) by an index at least \(j\). Hence the
+\(\ell^1\) norm of the coefficient error below the cutoff is
+bounded by \(64\) times the sum of the radii. Each weight has
+total mass at most \(4\). The remaining tail is bounded
+using \(|[t^j]C|\le(j+1)^5\rho^j\), giving the conservative
+moment bound \(32(L+1)^5\rho^L\) for \(L\ge100\).
+All these errors and the subsequent operations are enclosed
+in Arb ball arithmetic \cite{arb}. A rounding step in the lattice
+computation succeeds only when its input ball fixes the integer.
+
+\subsection{An initial bound from abelian logarithms}\label{sec:gaudron}
+
+We give the specialization of Gaudron's bound used here.
+Fix a solution with \(x>B_0\) and put \(\mathcal A=J^{r+3}\)
+over \(K=\QQ(\alpha)\), with product polarization, each
+factor endowed with \(2\Theta\). Write \(g=2(r+3)\) and \(D_K=5\).
+Consider the integer linear combination
+\[
+\begin{split}
+ \mathbf c&=(m_1,\ldots,m_r,k_1,k_2,-1),\\
+ \psi:\mathcal A\longrightarrow J,\qquad
+ \psi(P_1,\ldots,P_{r+3})&=\sum_{j=1}^{r+3}c_jP_j .
+\end{split}
+\]
+Its tangent map is \(\lambda=t\psi\), with kernel \(W_0\)
+of codimension two. Use the tuple of log vectors
+\(\mathbf u=(R\phi_1,\ldots,R\phi_r,R\mathbf e_1,
+R\mathbf e_2,R\phi_*)\), where \(\mathbf e_j\) is a
+standard basis vector. The two period columns represent the
+origin. Thus \(\lambda(\mathbf u)=\ell\), and
+\(\psi(\exp\mathbf u)=2(\iota(Q)-\iota(Q_*))\) is non-torsion.
+Indeed \(Q\ne Q_*\) because their first coordinates are
+rational and irrational respectively, and
+Proposition~\ref{prop:mw} gives \(J(K)_{\mathrm{tors}}=0\).
+
+\subsubsection{The subgroup hypothesis}
+
+Use the graph \(W\) of \(\lambda\) in the tangent space of
+\(\mathbb G_a^2\times\mathcal A\), and take \(u_0=0\) and
+the auxiliary subgroup \(H=\{0\}\) in
+\cite[Theorem~3.1 and (14)]{gaudron}. For any connected
+algebraic subgroup \(G'\) over \(\overline{\QQ}\), let \(V\)
+be its intersection with the vector group and \(B\) its
+projection to \(\mathcal A\). Then \(G'=V\times B\).
+After quotienting by \(V\), the subgroup is a graph of a
+homomorphism from an abelian variety to a vector group,
+which is zero by properness. By absolute simplicity of \(J\),
+the image of \(B\) under \(\psi\) is either \(J\) or zero.
+In the first case the differential maps the tangent space of
+\(B\) onto \(tJ\), so \(tG'+W\) is the entire tangent space.
+In the second case no nonzero multiple of \((0,\exp\mathbf u)\)
+belongs to \(G'\), by the non-torsion assertion above.
+This is hypothesis (1) in Gaudron's theorem.
+
+\subsubsection{Height and metric inputs}
+
+We bound the stable normalized Faltings height of \(J\) by
+\(-100<h_F(J)<100\). The lower bound follows at once
+from the dimension-two bound in \cite[(21)]{gaudron}.
+For the upper bound, the integral double cover of
+\(\mathbb P^1_{\ZZ}\) for \(w^2=f(z)\) has direct image
+\(\mathcal O\oplus\mathcal O(-3)\). Thus \(H^1(\mathcal O)\)
+is free, with integral dual basis \(dz/(2w),z\,dz/(2w)\).
+After a base extension giving semistable reduction, pull back
+to a regular model dominating both this double cover and a
+regular semistable model. Pullback on \(H^1(\mathcal O)\)
+is injective for the double cover because its source is free
+and the map on the generic fibre is an isomorphism. Birational
+modifications between regular models preserve \(H^1(\mathcal O)\).
+Duality and the identification of the invariant differential
+lattice of the semistable Jacobian with the relative dualizing
+differentials give an inclusion of the semistable lattice in
+the differential lattice of the double cover \cite{neron}.
+The latter's determinant norm squared is
+\(|\det\Pi|/(16\pi^2)\) for the normalized Faltings metric
+\cite[Section~4.4]{habegger}. Its negative log norm bounds
+the stable height from above. Inequality \eqref{eq:full-period}
+makes this upper bound less than \(100\).
+
+The last coefficient of \(\mathbf c\) is \(-1\), so
+\(\lambda\) splits integrally on the tangent lattices of the
+semistable models. Also \(\|\mathbf c\|_2\le100M\) by
+\eqref{eq:logrelation} and \(r\le6\). The quotient metric
+on \(t\mathcal A/W_0\simeq tJ\) equals the \(2\Theta\) norm
+divided by \(\|\mathbf c\|_2\).
+The normalized quotient degree in Gaudron's notation therefore
+satisfies
+\[
+     \check h(W_0)\le100+2\log(100M)
+\]
+by his formula (23) and the lower Faltings bound. The metric
+distance from \((0,\mathbf u)\) to \(W\) is at most
+\(\|\ell\|_{2\Theta}\), by taking the graph point
+\((\lambda(\mathbf u),\mathbf u)\).
+
+The squared norms of the tuple entries are less than
+\(10^{15}/e^2\). Indeed their two real coordinates are
+bounded by \(40\) by \eqref{eq:real-period}, so
+\eqref{eq:norm} bounds each squared norm by \(4.096\cdot10^{13}\).
+The canonical heights of their exponentials are below \(200\).
+For the \(2G_i\) this follows from Proposition~\ref{prop:gram},
+for the periods it follows from their exponentials being the
+origin, and for the target it follows by combining
+Lemmas~\ref{lem:kummer} and \ref{lem:heightdiff} and multiplying
+the height by four.
+
+\subsubsection{Numerical bound on the coefficients}
+
+Take \(\mathcal E=e\), \(\log a_i=10^{16}\) for all the
+factors, and \(\log b_{\rm G}=10^4+10\log M\).
+These choices satisfy the height and log requirements
+of Gaudron's Sections~3.1--3.2. In particular \(u_0=0\),
+so the right side of his (8) is
+\(D_K\max(1,\check h(W_0))\). In his (9) the resulting
+integer \(\mathfrak a\) is less than \(1000\).
+Each factor has \(h^0(2\Theta)=4\), and the dimension of
+the quotient is \(2\). For \(d\) in Table~\ref{tab:jacobians},
+the explicit coefficient in (14) satisfies
+\[
+  (10(g+2))^{13(g+2)^2/2}\cdot32\cdot10^{20(r+3)}
+        <10^{2d-50}.
+\]
+Here we used \(\sqrt{\mathfrak a}<32\) and
+\(1+5\mathfrak a\log a_i<10^{20}\), and the displayed
+inequality is checked by integer arithmetic. It follows that
+\begin{equation}\label{eq:gaudron}
+  \log\norm{\ell}_{2\Theta}
+     \ge -10^{2d-50}\bigl(11000+10\log M\bigr).
+\end{equation}
+On the other hand, \eqref{eq:heightbound} and
+\eqref{eq:small} give
+\begin{equation}\label{eq:small-upper}
+  \log\norm{\ell}_{2\Theta}<100-10^{-7}M^2.
+\end{equation}
+At \(M=10^d\) these inequalities contradict one another,
+since \(d\le3200\) and \(10^{43}\) exceeds
+\(11000+10d\log 10\) by more than one. For \(M\ge10^d\)
+the function \((10^{-7}M^2-100)/(11000+10\log M)\)
+is increasing, by differentiation. Therefore
+\begin{equation}\label{eq:coeff}
+                       M<10^d .
+\end{equation}
+
+\subsection{Lattice reduction and conclusion}\label{sec:lattice}
+
+Put \(M_0=10^d\). Let \([v]\) denote coordinatewise rounding
+to the nearest integer. Use the integer lattice with rows
+\[
+ (\mathbf e_i,[N\phi_i])\quad(1\le i\le r),\qquad
+ (\mathbf 0,N,0),\quad(\mathbf 0,0,N)
+\]
+and target \(\mathbf v=(\mathbf 0,[N\phi_*])\).
+The positive integer \(N\) is
+\(\lfloor\sqrt{(100 M_0)^{r+2}}\rfloor\). Let \(L\) denote
+the row lattice, and \(B_{\rm red}\) a reduced row basis.
+The program uses LLL \cite{lll} and verifies the integer
+change-of-basis identity and determinant \(\pm1\).
+For each column \(\mathbf u_j\) of \(B_{\rm red}^{-1}\),
+the scalar product of any lattice vector with \(\mathbf u_j\)
+is an integer. The Cauchy--Schwarz inequality therefore gives
+\begin{equation}\label{eq:lattice}
+  \dist(\mathbf v,L)^2\ \ge\ \delta^2,\qquad
+  \delta^2=\max_j
+     \frac{\dist((\mathbf vB_{\rm red}^{-1})_j,\ZZ)^2}
+          {\|\mathbf u_j\|_2^2}.
+\end{equation}
+The right side uses only exact rational arithmetic once the
+row and target roundings are certified.
+
+In the vector of \(L-\mathbf v\) corresponding to
+\eqref{eq:logrelation}, the first \(r\) coordinates are
+\((m_1,\ldots,m_r)\), with squared norm at most \(rM_0^2\).
+The last two differ from \(NR^{-1}\ell\) by an error
+of Euclidean norm at most \(rM_0+1\), by summing the
+rounding errors in the basis rows and target. Consequently
+if \(\delta^2-rM_0^2\ge0\) and
+\begin{equation}\label{eq:lattice-test}
+ \left\lfloor \sqrt{\delta^2-rM_0^2}\right\rfloor>rM_0+1,
+\end{equation}
+then \(\|R^{-1}\ell\|_2\ge1/N\).
+All seven instances of \eqref{eq:lattice-test} succeed.
+For \(r=4,5,6\), the scales used are
+\(10^{6006},10^{9107},10^{12808}\), respectively.
+Since \(x>B_0\) and \(N<10^{13000}\), the lower bound
+contradicts \eqref{eq:small}. Hence no LCM equality has
+earlier start \(n>B_0\). Proposition~\ref{prop:finite} now proves
+Theorem~\ref{thm:short}.

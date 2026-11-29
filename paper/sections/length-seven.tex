@@ -1,0 +1,221 @@
+\section{Length seven}\label{sec:k7}
+
+Throughout this section use the centers $X=n+4$, $Y=m+4$ and put
+\[
+ \begin{gathered}
+ P(Z)=Z(Z^2-1)(Z^2-4)(Z^2-9),\\
+ U=X^2-4,\qquad V=Y^2-4,\qquad D=\gcd(U,V),\qquad p/q=V/U.
+ \end{gathered}
+\]
+The last fraction is reduced, so $U=Dq$ and $V=Dp$.
+A collision gives $aP(Y)=bP(X)$ with $b>a$, $(a,b)=1$, $ab\mid60$,
+by \eqref{eq:ratio-budget}. There are 22 such pairs $(a,b)$. Both
+$\alpha=(b/a)^{1/7}$ and $\theta=\alpha^2$ have degree seven.
+For example, the norm of the seventh power over the field generated
+by either root shows that its degree is divisible by seven, since
+some valuation of its seventh power is $\pm1,\pm2$, or $\pm4$.
+Writing $\beta=Y/X$ and pairing the factors of $P$ gives
+\[
+ 1<\beta<\alpha<9/5,\qquad X\ge7,\qquad
+ 0<\alpha-\beta\le \frac{2(\alpha-\alpha^{-1})}{X^2(1-9/X^2)}<\frac4{X^2} .
+\]
+The first inequality follows from the strict increase of $P(Z)/Z^7$.
+The disjointness gap $Y-X\ge7$ then implies $X\ge7$.
+The error bound follows by integrating the logarithmic derivatives of
+$1-s^2/Z^2$ for $s=1,2,3$ and using $\sum s^2=14$.
+
+\subsection{High-order local divisibility}
+
+The following argument works at arbitrary length. Let
+$F(X_1,Y_1)=aP_k(Y_1)-bP_k(X_1)$ and consider its grid point $(-i,-j)$.
+Write $w=X_1+i$, $z=Y_1+j$ and $A=aP_k'(-j)$. For any
+$G\in\ZZ[X_1,Y_1]$ whose restriction to the curve at this grid point
+vanishes to order $t$ in $w$, we have
+\begin{equation}\label{eq:jet-div}
+ W_{ij}^{,t}\mid (a(k-1)!)^{2t}G(n,m).
+\end{equation}
+Indeed, after setting $w=A^2u$, $z=Av$ and dividing $F$ by $A^2$,
+the resulting polynomial $\widetilde F$ is integral and has linear
+coefficient one in $v$. The formal branch $v=v(u)$ is integral and
+$\widetilde F/(v-v(u))$ is a unit in $\ZZ[[u,v]]$. Modulo $(u,v)^t$, the
+rescaled $G$ is therefore a multiple of $\widetilde F$ with an
+integral polynomial multiplier. Substituting back and multiplying by
+$A^{2t}$ clears every denominator and yields an error in $(w,z)^t$.
+On evaluating, $F=0$ and $W_{ij}$ divides both $w,z$. Finally
+$|A|\mid a(k-1)!$. For several points the powers combine by coprimality.
+
+\begin{theorem}[Individual cell weights]\label{thm:jet-all}
+Let $k\ge3$ and consider a collision for which $\alpha=(b/a)^{1/k}$
+has degree $k$. For an integer $h\ge2$ put $t=8hk^2$.
+If $\log m>100hk^2t\log(8k)$, every cell of every transport assignment
+satisfies
+\[
+ m^{(1-1/h)/k}<W_{ij}<m^{(1+1/h)/k}.
+\]
+\end{theorem}
+
+\begin{proof}
+For $E$ a single cell or the complement of one cell, put $s=|E|$ and
+$d=st/k+2k$. Polynomial representatives of total degree at most $d$ and
+$Y_1$-degree less than $k$ have $M=k(d+1)-k(k-1)/2$ coefficients.
+The $st$ jet conditions leave an excess $S_0=3k(k+1)/2$.
+For an integer matrix with $R$ rows, $N$ columns and entries bounded
+by $H_0$, a nonzero kernel vector of height at most $(3NH_0)^e+1$
+exists if $e(N-R)>R$. This follows by pigeonholing the images of
+the vectors in the corresponding integer box.
+
+At one cell the branch in $w$ is holomorphic on
+$|w|\le(64k8^k)^{-1}$ with $|z|<1/(8k)$. To see this, factor
+$P_k(-j+z)=P_k'(-j)z\prod_{i\ne j}(1+z/(i-j))$.
+On the indicated circle in $z$ the product differs from one by less than
+$1/4$, and $|bP_k'(-i)/(aP_k'(-j))|\le8^k$, so Rouch\'e's theorem applies.
+Cauchy's estimate, with the factors $A^{2r}$ for the coefficient of
+$w^r$ from \eqref{eq:jet-div}, bounds integer matrix entries by
+$(8k)^{5kt}$. Taking $e=6h$ gives a solution of log height at most
+$37hkt\log(8k)$.
+
+For the complement of $(i,j)$, use the parameter $T=P_k(X_1)$.
+Let $x_i(T),x_j(T)$ be the local inverse branches of $P_k$ at $-i,-j$,
+and $E_i(Z,T)=(P_k(Z)-T)/(Z-x_i(T))$, with $E_j$ defined likewise.
+On the curve, $E_i(X_1,T)E_j(Y_1,(b/a)T)$ vanishes locally at all
+other grid points. At the target point it is a unit over $\QQ$.
+Scale $T=K u$ with $K=a((k-1)!)^2$. The two inverse series and quotient
+polynomials are then integral coefficient by coefficient. On the disk
+$|T|\le(64k4^k)^{-1}$ the inverse roots have modulus less than $k+1$.
+Synthetic division bounds the two quotients by $(8k)^{3k}$ in coefficient
+norm there. After scaling, the matrix entries coming from their product
+through degree $t-1$ in $u$ are bounded by $(8k)^{6kt}$.
+Multiply that product modulo $u^t$ by a polynomial of degree $<t$ in $u$.
+After substituting $u=P_k(X_1)/K$, exactly $t-S_0$ linear conditions
+cancel terms of degree exceeding $d$, since the monomials
+$u^rX_1^iY_1^j$ have distinct leading index pairs $(kr+i,j)$ for $i,j<k$.
+The same pigeonhole bound with $e=6h$, followed by multiplication by
+$K^{t-1}$, gives $G$ of log height at most $60hkt\log(8k)$.
+The nonzero multiplier and the two units at the target show $G\ne0$.
+
+For the resulting $G$, let $f(Z)$ be the top homogeneous part evaluated
+at $(1,Z)$. Its degree is below $k$, so $f(\alpha)\ne0$. The resultant
+bound is $|f(\alpha)|\ge(akB4^{k-1})^{-(k-1)}$, where $B$ is the coefficient
+height, since every conjugate of $\alpha$ has modulus at most $4$.
+The product comparison $|m-\alpha n|\le4k$ gives
+$|G(n,m)/n^{\deg G}-f(\alpha)|\le(M+4k^3)B8^k/n$ for $n\ge k$.
+The assumed bound on $m$ makes $n\ge m/8>(8k)^{61hk^2t}$, hence $G(n,m)\ne0$.
+Using \eqref{eq:jet-div} and $|G(n,m)|\le MBm^d$ bounds
+$\sum_E\log W_{ij}$ by
+$(s/k+1/(4hk))\log m+63hk\log(8k)$.
+Apply this to one cell for the upper bound, and subtract the bound for
+its complement from $\log L\ge k\log m-k\log(8k)$ for the lower bound.
+\end{proof}
+
+In particular every term must carry a prime from each of the $k$ cells
+in its row or column once the height hypothesis holds. For odd $k$,
+reducing $Y/X$ at the integer centers also saves at least the central
+weight in its denominator. An effective irrationality measure strictly
+less than $2k/(k-1)$ for the particular $\alpha$ would thus give an
+effective cutoff for that branch.
+
+\subsection{An explicit certificate for the 49 cells}
+
+For length seven take $t=22$. The complement construction uses a
+multiplier of degree $<22$ in $T$ and the two quotient polynomials of
+degree six. Before replacing $T$ by $P(X)$, there are only 21 high
+monomials $T^{21}X^iY^j$ with $0\le i,j\le6$ and $i+j\ge7$ to cancel.
+It produces a nonzero integer polynomial $G$ of degree $d<154$,
+vanishing to order at least $22$ on the other 48 branches. For an
+assumed weight bound $W_{ij}\le J$, write $M_0$ for the number of its
+nonzero terms and $B_0$ for their maximum absolute coefficient.
+If $Y\ge16$ and $G(X,Y)\ne0$, \eqref{eq:jet-div} gives
+\begin{equation}\label{eq:k7-light-cell}
+ Y^{154-d}\le(a\cdot720)^{44}M_0B_0(1440J)^{22}.
+\end{equation}
+This uses $L\ge P(Y)/720\ge Y^7/1440$. If $G(X,Y)=0$, its top
+part $f(1,\alpha)$ is bounded away from zero by an exact rational interval.
+If this lower bound is $c_1>0$, the slope inequality gives
+$Y\le2(64M_0+2304)B_0/c_1$. The two bounds make the light-cell case finite.
+
+The finite enumeration writes $(X,Y)=d_1(q_1,p_1)$ in a primitive
+direction. The error $0<\alpha-p_1/q_1<4/(d_1^2q_1^2)$ bounds $d_1^2$
+by $4(A_1+2)$ for a convergent with next quotient $A_1$, and gives
+$d_1\le2$ for other directions. For the latter, take the consecutive
+convergent vectors with $q_i\le q_1<q_{i+1}$. Write the direction as
+$r_1(p_i,q_i)+s_1(p_{i-1},q_{i-1})$, set $v=q_1/q_i$ and
+$A_2=\alpha_{i+1}+q_{i-1}/q_i$, where $\alpha_{i+1}$ is the complete
+quotient. The determinant relation gives $|s_1|<5$, $1\le v<A_2$ and
+$|\alpha-p_1/q_1|q_1^2=v|v-s_1A_2|/A_2$. If $s_1\ne0,1$ then $v<4$.
+If $s_1=1$, then $v<8$ or $A_2-v<8$. Thus both small-error classes
+are exhaustively covered by examining the finite end intervals for $r_1$.
+This is the consecutive-convergent form of Worley's method \cite{worley}.
+The exact scale test uses $d_1^2\mid36(bq_1-ap_1)$ before checking the
+full equation. Rational enclosures of $\alpha$ fix all the needed
+convergents. The computation with $J=10^{1000}$ yields no disjoint product
+pair under any light-cell cutoff in all 22 branches. Every cutoff
+exceeds $10^{22000}+4$. Consequently a collision would have
+$W_{ij}>10^{1000}$ in all 49 cells. The finite computation is replayed
+by \path{Erdos677LengthSevenJets.py}.
+
+\subsection{Fourth-order approximation and the finite exclusion}
+
+Write $H_7(u)=(u+4)(u+3)^2u^2(u-5)^2$. Its roots, with multiplicity,
+are $-4,-3,-3,0,0,5,5$ and sum to zero. The identity
+$P(X)^2=H_7(U)$ gives $H_7(V)/H_7(U)=\theta^7$ and
+\[
+ u\frac{d}{du}\log\frac{H_7(u)}{u^7}
+ =\sum_r\frac{r^2}{u(u-r)}\quad(u>5).
+\]
+This expression is positive and strictly decreasing, and $\sum r^2=84$.
+Writing $\beta_1=p/q=V/U$, integration for $U\ge45$ gives
+$0<\theta-p/q<20/U^2$. For a fixed $\beta_1>1$ the derivative of
+$\log(H_7(\beta_1 U)/H_7(U))$ is strictly negative. Thus each reduced ratio
+$p/q$ can come from at most one pair in a branch.
+
+\begin{theorem}[Finite exclusion and separation]\label{thm:k7-cutoff}
+There is no length-seven collision with $m\le\sevenCutoff$.
+For $b/a=12$, the exclusion extends to $m\le10^{10\,000\,000}$.
+If two collisions in the same branch have later starts $m_1<m_2$, then
+$m_2>m_1^{7/4}$. There are fewer than $3\cdot10^8$ collisions in any one branch.
+\end{theorem}
+
+\begin{proof}
+With centered indices $i,j\in\{-3,\ldots,3\}$, put
+$W_*=\prod_{i,j\in\{-2,2\}}W_{ij}$. Then $W_*\mid D$ and $D>10^{4000}$.
+The approximation is $|\theta-p/q|<20/(D^2q^2)$, so $p/q$ is a convergent
+and its next partial quotient exceeds $D^2/20-2>2^{55}$.
+For $m\le\sevenCutoff$ we have $q\le Q=(\sevenCutoff+4)^2$.
+With $B=2^{2\operatorname{bitlength}(Q)+128}$, the integer choice $c$
+satisfying $a^2c^7<b^2B^7<a^2(c+1)^7$ brackets $\theta$ between
+$c/B$ and $(c+1)/B$. The common continued-fraction prefix of those
+endpoints holds for $\theta$. The last common denominator exceeds $Q$
+in every branch. In all $426919996$ common terms, none exceeds
+$722727729<2^{55}$. The same check at the larger bound for $b/a=12$
+uses $38811705$ terms with maximum $28754071$. The computation operates
+on exact integers using FLINT's continued-fraction routines \cite{flintcf}.
+
+For unbounded separation we use a larger complement certificate.
+Let $x_\pm(T)$ be the inverse branches at $\pm2$ and form
+$E(Z,T)=(P(Z)-T)/((Z-x_-(T))(Z-x_+(T)))$. Multiply
+$E(X,T)E(Y,(b/a)T)$ by $\sum c_{ruv}T^rX^uY^v$ modulo $T^{150}$,
+using $0\le r<150$, $u,v\in\{0,1\}$ and $r+u+v$ odd.
+Integer linear algebra cancels degrees above $967$ after $T=P(X)$.
+For each branch it gives a nonzero integer $G$ vanishing to order
+$150$ on the complement of the four cells. The same two estimates as in
+\eqref{eq:k7-light-cell}, including the top-part estimate when $G(X,Y)=0$,
+show that, for $Y>10^{40000}$,
+\begin{equation}\label{eq:k7-weight}
+ Y^{83}\le C_1 W_*^{150},\qquad C_1^2<10^{40000}.
+\end{equation}
+Here $C_1=(a\cdot720)^{300}M_0B_0,1440^{150}$. The certificate also bounds
+the zero-evaluation cutoff by $2^{126575}<10^{40000}$.
+Consequently $W_*>Y^{11/20}$ beyond the finite exclusion.
+We have $q<m^{29/20}$ and $|\theta-p/q|<1280m^{-4}$ since $U>m^2/8$.
+Separation of distinct reduced fractions gives
+$m_2^{29/20}>m_1^{51/20}/1280$, hence $m_2>m_1^{7/4}$.
+Also $p<4q$, so the approximation is stronger than
+$|\theta-p/q|<\operatorname{ht}(p/q)^{-11/4}$, where $\operatorname{ht}$ is
+absolute multiplicative height. Applying the quantitative Roth bound
+\cite[Theorem~1.1]{evertse} with degree seven and exponent excess $3/4$
+gives the asserted bound on the number, since $\operatorname{ht}(\theta)<4$.
+\end{proof}
+
+\input{sections/septic-geometry}
+\input{sections/septic-radical}
+\input{sections/septic-residues}

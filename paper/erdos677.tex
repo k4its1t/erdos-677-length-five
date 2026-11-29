@@ -1,0 +1,133 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Equal least common multiples of consecutive blocks},
+  pdfauthor={k4its1t},
+  pdfsubject={Short-length classifications and restrictions for Erdos problem 677}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\hhat}{\widehat h}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\lcmop}{lcm}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\AGL}{AGL}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\End}{End}
+\newcommand{\sevenCutoff}{10^{5\,000\,000}}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{1}
+
+\title[Equal LCMs of consecutive blocks]{Equal least common multiples of consecutive blocks}
+\author{k4its1t}
+\date{30 November 2026}
+\subjclass[2020]{11D41, 11G30, 11J86, 11N32, 14H40}
+\keywords{Least common multiples, Erd\H{o}s problem 677, integral points, Runge's method, Chebotarev density}
+
+\begin{document}
+\begin{abstract}
+Let $M_k(n)=\lcmop(n+1,\ldots,n+k)$. Erd\H{o}s asked whether
+$M_k(n)=M_k(m)$ is possible for $m\ge n+k$. We classify every equal-LCM
+pair at lengths five and six by certified abelian and elliptic logarithm
+computations. All the resulting pairs overlap. At length seven we exclude
+$m\le\sevenCutoff$ by an exact continued-fraction calculation and derive
+constraints on every remaining candidate using local expansions and the
+arithmetic of the product curves. A normalized seventh-power difference
+must satisfy three resultant divisibilities. In each of the 22 branches,
+the primes allowed by the resulting root test have natural density
+$0.3529710378\ldots$. We also give a conditional global exclusion at
+length seven under one explicit radical inequality. For arbitrary length
+we obtain separation inequalities and an upper bound
+$X\exp(-c(\log X)^{1/6}(\log\log X)^{5/6})$ for the number of later
+starts $m\le X$ admitting the stronger divisibility $M_k(m)\mid M_k(n)$,
+up to an absolute factor. A centered Runge calculation excludes the
+rational-power branches for $7\le k\le112$. Lean verifies the algebraic
+reductions and selected finite statements. The numerical and geometric
+certificates are provided separately as reproducible code and data.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Statement and scope}\label{sec:intro}
+
+For integers $n\ge0$ and $k\ge1$ put
+\[
+ P_k(n)=\prod_{i=1}^k(n+i),\qquad
+ M_k(n)=\lcmop(n+1,\ldots,n+k),\qquad B_k(n)=P_k(n)/M_k(n).
+\]
+A \emph{collision} means $M_k(n)=M_k(m)$ with $m\ge n+k$, so that the
+two blocks are disjoint. The universal noncollision statement is Erd\H{o}s
+problem 677 \cite{erdos,bloom,formal}. Danesh and Bianchetti developed a
+prime-power transport reduction and proved the adjacent case and the cases
+$k=3,4$ \cite[Theorems 19--21]{danesh}. The cases $k=1,2$ are immediate
+from the defect budget. Their bounded computations
+reduced lengths five and six to low-genus Diophantine problems.
+
+\begin{theorem}[Lengths five and six]\label{thm:short}
+For $0\le n<m$, the following table lists every pair with $M_k(n)=M_k(m)$
+at the two indicated lengths.
+\begin{center}
+\begin{tabular}{c r r r}
+\toprule
+$k$ & $n$ & $m$ & $M_k(n)$\\
+\midrule
+5 & 0 & 1 & 60\\
+5 & 4 & 5 & 2\,520\\
+5 & 9 & 10 & 60\,060\\
+5 & 14 & 15 & 232\,560\\
+6 & 3 & 4 & 2\,520\\
+6 & 5 & 6 & 27\,720\\
+6 & 13 & 15 & 1\,627\,920\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pair overlaps. In particular, a collision would have $k\ge7$.
+\end{theorem}
+
+The proof for length five reprises the earlier manuscript in the companion
+repository \cite{k5paper}. Section~\ref{sec:k6} proves the integral-point
+tables for the four length-six cubics. The input and output of both proofs
+are included with the release.
+
+At length seven the 22 admissible product ratios all have degree-seven
+slopes. Theorems~\ref{thm:k7-cutoff}, \ref{thm:k7-rank},
+\ref{thm:radical}, and \ref{thm:residues} record, respectively, finite
+exclusion, geometric restrictions, bounds on a seventh-power difference,
+and the prime-divisor sieve. The finite cutoff is a bound on the \emph{later}
+start $m$. The hypotheses needed to extend it to all $m$ are stated in
+Theorem~\ref{thm:conditional}. The length-seven noncollision statement and
+the unrestricted conjecture remain open in this work.
+
+For general $k$, some conclusions apply already to the one-sided condition
+$M_k(m)\mid M_k(n)$. Section~\ref{sec:uniform} distinguishes that condition
+from equality in each statement. Section~\ref{sec:powers} gives a uniform
+cutoff for rational-power product ratios and describes the complete finite
+enumerations and their scopes. Section~\ref{sec:repro} records what runs in
+Lean and what is checked with external exact or interval arithmetic.
+
+\input{sections/transport}
+\input{sections/length-five}
+\input{sections/length-six}
+\input{sections/length-seven}
+\input{sections/uniform}
+\input{sections/powers}
+\input{sections/reproducibility}
+\input{sections/references}
+\end{document}

@@ -1,0 +1,5 @@
+{"ratio": "4/1", "precision_bits": 66438690, "common_terms": 19405692, "max_term": 598802838, "covered": true}
+{"ratio": "10/1", "precision_bits": 66438690, "common_terms": 19403365, "max_term": 30882581, "covered": true}
+{"ratio": "15/2", "precision_bits": 66438690, "common_terms": 19401507, "max_term": 31440454, "covered": true}
+{"ratio": "20/3", "precision_bits": 66438690, "common_terms": 19403876, "max_term": 37260655, "covered": true}
+{"ratio": "5/4", "precision_bits": 66438690, "common_terms": 19399643, "max_term": 93617236, "covered": true}

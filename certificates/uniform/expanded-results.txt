@@ -1,0 +1,44 @@
+Erdos #677 exact computational results
+
+Wide search for n <= 300000000 and all k >= 15
+N=300000000 minimum_k=15 max_prime_power_free_run=291 later_starts=652095014 anchored_pairs=1926430544 exact_checks=0 collisions=0
+
+Deep search for 0 <= n <= 10^100, m >= n+k without an upper bound on m
+k=5 min_n=0 max_n=10^100 min_gap=5 ratios=7 bands=2299 slopes=7840 carries=441 exact=0 collisions=0
+k=6 min_n=0 max_n=10^100 min_gap=6 ratios=4 bands=1315 slopes=5546 carries=439 exact=0 collisions=0
+k=7 min_n=0 max_n=10^100 min_gap=7 ratios=22 bands=7220 slopes=44724 carries=876 exact=0 collisions=0
+k=8 min_n=0 max_n=10^100 min_gap=8 ratios=13 bands=4257 slopes=31679 carries=915 exact=0 collisions=0
+k=9 min_n=0 max_n=10^100 min_gap=9 ratios=31 bands=10143 slopes=102927 carries=1318 exact=0 collisions=0
+k=10 min_n=0 max_n=10^100 min_gap=10 ratios=37 bands=12102 slopes=135367 carries=1619 exact=0 collisions=0
+k=11 min_n=0 max_n=10^100 min_gap=11 ratios=157 bands=51339 slopes=744720 carries=2243 exact=0 collisions=0
+k=12 min_n=0 max_n=10^100 min_gap=12 ratios=121 bands=39570 slopes=637965 carries=2205 exact=0 collisions=0
+k=13 min_n=0 max_n=10^100 min_gap=13 ratios=472 bands=154341 slopes=3077852 carries=2907 exact=0 collisions=0
+k=14 min_n=0 max_n=10^100 min_gap=14 ratios=337 bands=110203 slopes=2412725 carries=3212 exact=0 collisions=0
+k=15 min_n=0 max_n=10^100 min_gap=15 ratios=283 bands=92492 slopes=2367306 carries=3507 exact=0 collisions=0
+k=16 min_n=0 max_n=10^100 min_gap=16 ratios=202 bands=66030 slopes=1841384 carries=4200 exact=0 collisions=0
+k=17 min_n=0 max_n=10^100 min_gap=17 ratios=1822 bands=595490 slopes=19427363 carries=5172 exact=0 collisions=0
+k=18 min_n=0 max_n=10^100 min_gap=18 ratios=850 bands=276994 slopes=9774164 carries=5170 exact=0 collisions=0
+k=19 min_n=0 max_n=10^100 min_gap=19 ratios=5467 bands=1781417 slopes=72345746 carries=6223 exact=0 collisions=0
+k=20 min_n=0 max_n=10^100 min_gap=20 ratios=3037 bands=989721 slopes=43075206 carries=6552 exact=0 collisions=0
+k=21 min_n=0 max_n=10^100 min_gap=21 ratios=3280 bands=1068430 slopes=51833711 carries=7191 exact=1 collisions=0
+k=22 min_n=0 max_n=10^100 min_gap=22 ratios=4252 bands=1384843 slopes=70865585 carries=7790 exact=0 collisions=0
+
+One k=21 candidate passed the initial modular filters
+n=5219811852365011004797449552 m=5597314517878313899393301778 b/a=13/3
+With a=3 and b=13, a*P_21(m) = 31 mod 37 and b*P_21(n) = 0 mod 37.
+An independent direct LCM computation also gave distinct values.
+
+Powered-ratio exclusions
+k=9 ratios=8/1 centers>=320 analytic; n<=154 checked; collisions=0
+k=10 ratios=4/1,9/1,36/1,9/4 centers>=360448 analytic; n<=180218 checked; collisions=0
+k=14 ratios=4/1,9/1,36/1,9/4 centers>=503316480 analytic; n<=251658232 checked; collisions=0
+k=15 ratios=8/1 centers>=2097152 analytic; n<=1048567 checked; collisions=0
+k=16 ratios=9/1 centers>=69632 analytic; n<=34807 checked; collisions=0
+k=18 ratios=4/1,8/1 centers>=652835028992 analytic; n<=326417514486 checked; collisions=0
+k=20 ratios=4/1,9/1,36/1,9/4 centers>=5505024 analytic; n<=2752501 checked; collisions=0
+k=21 ratios=8/1 centers>=23622320128 analytic; n<=11811160052 checked; collisions=0
+k=22 ratios=4/1,9/1,36/1,9/4 centers>=6473924464345088 analytic; n<=3236962232172532 checked; collisions=0
+Excluded 22 length/ratio branches for all starting points.
+
+Lean 4.36.0 kernel audit
+'Erdos677LengthNineRatioEight.no_product_ratio_eight' depends on axioms: [propext, Classical.choice, Quot.sound]

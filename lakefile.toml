@@ -5,4 +5,12 @@ defaultTargets = ["Erdos677"]
 [[lean_lib]]
 name = "Erdos677"
 srcDir = "lean"
-roots = ["Erdos677LengthFive", "Erdos677LengthFiveGlobal"]
+roots = [
+  "Erdos677", "Erdos677AffineBridge", "Erdos677CurveArithmetic",
+  "Erdos677DiagonalDivisibility", "Erdos677Farey", "Erdos677JetTransport",
+  "Erdos677LengthFive", "Erdos677LengthFiveGlobal", "Erdos677LengthNineRatioEight",
+  "Erdos677LengthSevenQuartic", "Erdos677LengthSix", "Erdos677PrimeSeparation",
+  "Erdos677ProjectionBounds", "Erdos677QuantitativeSparsity",
+  "Erdos677RadicalReduction", "Erdos677SepticResidues", "Erdos677UniformSlope",
+  "Erdos677WeightedDeterminants",
+]

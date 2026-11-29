@@ -1,0 +1,3 @@
+{"ratio": "3/1", "log_prime": 3, "log_pivots": [10, 10, 10, 10, 11, 11], "kernel_rank": 5, "witness_rows": {"17": [1, 2, 2, 1, 0], "23": [0, 0, 0, 0, 0]}, "finite_rank": 1, "torsion_bound": 0, "invariant_rank_lower": 7}
+{"ratio": "12/1", "log_prime": 3, "log_pivots": [10, 10, 10, 10, 11, 11], "kernel_rank": 5, "witness_rows": {}, "finite_rank": 0, "torsion_bound": 0, "invariant_rank_lower": 6}
+{"ratio": "5/3", "log_prime": 3, "log_pivots": [10, 10, 10, 10, 11, 11], "kernel_rank": 5, "witness_rows": {"11": [1, 0, 2, 1, 1]}, "finite_rank": 1, "torsion_bound": 0, "invariant_rank_lower": 7}

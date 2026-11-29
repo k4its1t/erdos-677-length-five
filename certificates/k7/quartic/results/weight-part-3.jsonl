@@ -1,0 +1,6 @@
+{"ratio": "4/1", "degree": 967, "terms": 2854, "coefficient_bits": 32518, "cutoff_bits": 73901}
+{"ratio": "10/1", "degree": 967, "terms": 2854, "coefficient_bits": 41795, "cutoff_bits": 92455}
+{"ratio": "15/2", "degree": 967, "terms": 2854, "coefficient_bits": 45555, "cutoff_bits": 100574}
+{"ratio": "20/3", "degree": 967, "terms": 2854, "coefficient_bits": 46004, "cutoff_bits": 101824}
+{"ratio": "5/4", "degree": 967, "terms": 2854, "coefficient_bits": 34988, "cutoff_bits": 80041}
+{"ratio": "6/5", "degree": 967, "terms": 2854, "coefficient_bits": 39257, "cutoff_bits": 88772}

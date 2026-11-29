@@ -1,0 +1,219 @@
+\section{Product defects and prime-power transport}\label{sec:transport}
+
+Write $\Lambda_j=\lcmop(1,\ldots,j)$. For an interval $I$ of $j$
+consecutive positive integers and a prime power $q=p^e$, let $N_I(q)$ be
+the number of multiples of $q$ in $I$. The contribution of this layer to
+the valuation of $\prod_{u\in I}u/\lcmop(I)$ is $\max(0,N_I(q)-1)$.
+The floor bounds on $N_I(q)$ give
+\begin{equation}\label{eq:transport-defects}
+ \frac{j!}{\Lambda_j}\ \Bigm|\ \frac{\prod_{u\in I}u}{\lcmop(I)}\ \Bigm|\ (j-1)!.
+\end{equation}
+The counts in two intervals of length $k$ differ by at most one and
+coincide if $q\mid k$. In particular, for $a_0,b_0$ coprime,
+\begin{equation}\label{eq:ratio-budget}
+ \frac{B_k(m)}{B_k(n)}=\frac{b_0}{a_0}\quad\Longrightarrow\quad
+ a_0b_0\mid\frac{\Lambda_k}{k}.
+\end{equation}
+This is the product-defect reduction of \cite[Section~2]{danesh}.
+The inequality $\Lambda_j\le4^j$ follows by induction from
+$\Lambda_j\mid\Lambda_{\lceil j/2\rceil}\binom{j}{\lfloor j/2\rfloor}$.
+The central binomial coefficient is at most $2^j$ for even $j$ and $2^{j-1}$
+for odd $j$.
+
+Let $A=\{n+1,\ldots,n+k\}$, $B=\{m+1,\ldots,m+k\}$, and assume
+$m\ge n+k$ and $M_k(m)\mid M_k(n)$. Put $L=M_k(m)$ and $u=M_k(n)/L$.
+The product ratio satisfies
+\begin{equation}\label{eq:transport-div}
+ 1<\frac{P_k(m)}{P_k(n)}=\frac{b_0}{a_0u}\le4^k,\qquad
+ 1\le u<4^k,\qquad m+1\le4(n+k).
+\end{equation}
+The last inequality uses $P_k(m)/P_k(n)\ge ((m+1)/(n+k))^k$.
+Every prime power $p^{v_p(L)}$ divides at least one term of each block.
+Choose one pair of such terms and let $W_{ij}$ be the product of the
+powers assigned to $(n+i,m+j)$. Then
+\begin{equation}\label{eq:transport-grid}
+ W_{ij}\mid n+i,\ m+j,\qquad
+ \prod_{i,j}W_{ij}=L,\qquad \log L\ge k\log((m+1)/k),
+\end{equation}
+and these weights are pairwise coprime. The row and column products
+divide the associated terms. In particular, the product of weights
+whose nonzero integer projections lie, in absolute value, in a positive
+integer interval divides the LCM of that interval. By
+\eqref{eq:transport-defects}, a positive interval of length $j$ and
+maximum $U$ satisfies
+\begin{equation}\label{eq:transport-interval}
+ \lcmop(I)\le\Lambda_j \binom{U}{j}\le(12U/j)^j.
+\end{equation}
+
+\subsection{A fixed rational direction}
+
+Choose a pair with $(m+j_0)/(n+i_0)=r/s$, where $r>s\ge1$ and
+$(r,s)=1$. If $v\in B$ and $r\nmid v$, every prime power dividing $v$
+divides a nonzero integer $sv-rw$ with $w\in A$. Subtracting the zero
+projection for $(i_0,j_0)$ shows that $|sv-rw|\le(r+s)(k-1)$.
+Thus $v\mid\Lambda_{(r+s)(k-1)}$. The same conclusion holds whenever
+all the projections $sv-rw$ span an interval of length $(r+s)(k-1)$
+containing zero, even if no selected pair has zero projection.
+
+Let $S=\{v\in B:r\nmid v\}$, $\ell=|S|$, and $a_1=\lfloor k/r\rfloor$.
+Among the multiples of $q$ in $B$ there are at least $\lfloor a_1/q\rfloor$
+multiples of $r$, by counting multiples of $\lcmop(q,r)$.
+Consequently
+\[
+ \frac{\prod_{v\in S}v}{\lcmop(S)}\mid\frac{(k-1)!}{a_1!},\qquad
+ \ell\ge k-1-a_1,\qquad \ell\ge(1-1/r)(k-1).
+\]
+Put $\mu=((k-1)!/a_1!)^{1/(k-1-a_1)}$ when the exponent is defined and
+$\mu=1$ when $k-1=a_1$. Using $\log\Lambda_j<(26/25)j$
+\cite[Theorem~12]{rosser} gives
+\begin{equation}\label{eq:transport-numerator}
+ m+1<\mu\exp\!\left(\frac{26}{25}\frac{r(r+s)}{r-1}\right).
+\end{equation}
+With $\mu\le k$, the elementary $4^j$ estimate gives the useful weaker
+bound $\log((m+1)/k)\le 2(\log4)(r+1)$.
+
+\begin{theorem}[Small reduced numerators]\label{thm:transport-small}
+In a collision, every ratio $(m+j)/(n+i)$ in lowest terms has numerator
+at least $9$.
+\end{theorem}
+
+\begin{proof}
+The $k=1$ case is immediate. For $k\ge2$, the arithmetic--geometric mean
+bound $\mu\le(k+a_1)/2$ gives $m+1<Ck$, with
+$C=600000$ for $2\le r\le6$, $C=4100000$ for $r=7$, and $C=32000000$
+for $r=8$. The strict exponential comparisons are verified with rational
+Taylor bounds in \path{certificates/uniform/verify_uniform_constants.py}.
+For $m\ge10726905041$, the $r=8$ bound forces $k\ge300$. With
+$z=(a_1+1)/k<13/100$, integrating $\log t$ gives
+$\log(\mu/k)\le-1+z\log(1/z)/(1-z)$. Hence $m+1<28000000k$, a bound
+also valid for $r\le7$. The explicit prime interval of
+Ramar\'e and Saouter \cite{ramare}, applied at $m+k$, gives a prime in
+the later block, which is impossible by \eqref{eq:transport-grid}.
+
+For $m<10726905041$, the verified prime-gap table \cite{gaps} gives a
+next-prime distance at most $382$, so $k\le381$. The searches in
+Section~\ref{sec:finite-search} cover $m\le3\cdot10^8$ or $k\le22$ in
+this range. If $m>3\cdot10^8$ and $r\le6$, then $k>500$, a contradiction.
+For $r=7,8$ the finite witness search covers the remaining values of $m$.
+With the appropriate $C$, put $K(m)=\max(23,\lfloor(m+1)/C\rfloor+1)$.
+The program exhibits $w\in(m,m+K(m)]$ with $r\nmid w$ and a prime-power
+factor greater than $(2r-1)380$. This contradicts the projection
+divisibility because $k\ge K(m)$ and $r+s\le2r-1$. It suffices to revisit
+the bound at $w$, as the chosen $w$ covers every later start from $m$ to
+$w-1$. The recorded ranges are $[300000001,1562100000]$ for $r=7$ and
+$[300000001,10726905040]$ for $r=8$. They use $6763237$ and $104780760$
+witnesses, respectively. The code and archived results are in
+\path{certificates/uniform/}.
+\end{proof}
+
+\begin{theorem}[Separation from a rational slope]\label{thm:transport-affine}
+Assume $M_k(m)\mid M_k(n)$, $m\ge n+k$, and $k\ge2$. For coprime
+$r\ge s\ge1$ put $c=(k+1)/2$, $h=r+s$, $J=h(k-1)+1$, and $X=(m+1)/k$.
+If $X>16^h$, then
+\[
+ |s(m+c)-r(n+c)|\ge\frac{J}{24}X^{k/J}.
+\]
+For instance, $m+1>4096k$ forces
+$|m-2n-(k+1)/2|\ge(k^2(m+1))^{1/3}/12$.
+\end{theorem}
+
+\begin{proof}
+The projections occupy an integer interval of $J$ places with midpoint
+$\tau=s(m+c)-r(n+c)$. If this interval contains zero and $r>1$, the
+preceding nonmultiples argument and $\Lambda_j\le4^j$ give
+$X\le 4^{hr/(r-1)}\le16^h$. When $r=s=1$, disjointness makes all projections
+positive. In the remaining case all projections have one sign. By
+\eqref{eq:transport-grid} and \eqref{eq:transport-interval},
+$X^k\le(12D/J)^J$ for $D=|\tau|+(J-1)/2$. Since $X^{k/J}>16$, the asserted
+bound follows. For fixed $r,s$ and $k,X\to\infty$, the prime number theorem
+for $\log\Lambda_J$ and Stirling's formula strengthen the lower bound to
+$(h e^{1/h-2}-o(1))kX^{1/h}$.
+\end{proof}
+
+\subsection{Projection measures and second moments}
+
+\begin{theorem}\label{thm:transport-projection}
+Fix coprime positive integers $r,s$ and
+$0<\varepsilon<(r^2+rs+s^2)^{-1/2}$. For all sufficiently large $k$,
+$M_k(m)\mid M_k(n)$ and $m\ge n+k$ imply
+\begin{equation}\label{eq:transport-projection}
+ |r(n+c)-s(m+c)|>k(m/k)^{(r^2+rs+s^2)^{-1/2}-\varepsilon},
+ \qquad c=(k+1)/2.
+\end{equation}
+In addition, if $k\ge1000$ and $H=\log(m/k)\ge1000$, then
+$m-n+k>k(m/k)^{11/20}$.
+\end{theorem}
+
+\begin{proof}
+Suppose \eqref{eq:transport-projection} fails along a sequence with
+$k\to\infty$. The later block contains no prime, so the prime number
+theorem implies $m/k\to\infty$. Write
+$D=r(n+c)-s(m+c)$. If $|D|=O(k)$, the nonzero projections have total
+weight $O(k)$ on the logarithmic scale. Zero projections, if there are
+any, have $r\ge2$ and $r\mid m+j$. Their weight product divides $r$ times
+the LCM of an interval of $k/r+O(1)$ integers bounded above by $(m+k)/r$.
+Equations \eqref{eq:transport-grid}--\eqref{eq:transport-interval} bound
+this contribution by $(1/r+o(1))\log L$, a contradiction. Thus $|D|/k\to\infty$.
+
+Place mass $\log W_{ij}/\log L$ at $((i-c)/k,(j-c)/k)$ in the unit square
+and take a weak limit $\nu$. An open projection interval of length $v$
+contains at most $kv+O(1)$ integer projection values. If their absolute
+values are bounded by $U$, \eqref{eq:transport-interval} bounds its mass by
+$v\log(U/k)/\log(m/k)+o(1)$, using $z\log(1/z)=O(1)$ for $z$ in bounded
+intervals. All projections used here have a fixed sign for large $k$.
+The $x,y,x+y$ marginal densities are therefore at most one, and the
+first two are uniform. With
+$\gamma=(r^2+rs+s^2)^{-1/2}-\varepsilon$, the bound on $D$ implies that
+the $rx-sy$ marginal has density at most $\gamma$. A variable with
+density at most $B$ has second moment at least $1/(12B^2)$ by integrating
+$(1-2Bt)_+$. Now
+\[
+ (rx-sy)^2+rs(x+y)^2=r(r+s)x^2+s(r+s)y^2
+\]
+implies $\gamma^{-2}+rs\le(r+s)^2$, a contradiction.
+
+For the finite bound set $d=m-n$, $A_1=1+(\log4)/H$,
+$G=\log((d+k)/k)/H$, and $\eta=A_1/k+4/H$. The same discrete masses of
+projection intervals are at most $vA_1+\eta$, or $vG+\eta$ on the
+difference projection, by \eqref{eq:transport-interval} with its refined
+bound $\Lambda_j\binom{U}{j}$. This uses
+$z(1+\log4-\log z)\le4$. These inequalities give a second-moment lower
+bound $(1-\eta)^3/(12B^2)$ for projected mass bound $vB+\eta$ and an upper
+bound $A_1/12+\eta/2$ on each axis. Thus
+$(1-\eta)^3(A_1^{-2}+G^{-2})\le4A_1+24\eta$.
+Substitution of $A_1\le501/500$, $\eta\le3/500$ excludes $G\le11/20$.
+\end{proof}
+
+This method reaches the bound allowed by the fixed-direction density
+constraints. If $(Z_1,Z_2,Z_3)$ is uniformly distributed on the unit sphere,
+set $X=(Z_1-\sqrt3 Z_2)/4$ and $Y=(Z_1+\sqrt3 Z_2)/4$.
+Every nonzero integer projection $aX+bY$ is uniform on an interval of
+length $\sqrt{a^2-ab+b^2}\ge1$. Both axis densities and the sum density are
+one, and the density in direction $(r,-s)$ is precisely the limiting
+value in \eqref{eq:transport-projection}. Projection constraints of this
+type also occur in \cite{simkin}.
+
+\subsection{A finite-prime obstruction to a local proof}
+
+\begin{proposition}\label{prop:transport-crt}
+Fix $k\ge4$ and $Y\ge k$. There are disjoint pairs with $n\to\infty$ for
+which the LCM valuations agree at all primes at most $Y$, the ratio
+$M_k(m)/M_k(n)$ tends to $1$ from above, and the least reduced numerator
+of any $(m+j)/(n+i)$ tends to infinity.
+\end{proposition}
+
+\begin{proof}
+Choose a prime $k/2<p<k$. Take $n\equiv0$ and $m\equiv p-1$ modulo $p^2$.
+The two blocks then contain, respectively, one and two multiples of $p$
+and no multiples of $p^2$. For every other prime $q\le Y$, take both starts
+congruent to zero modulo a power of $q$ greater than $k$. These conditions
+are compatible by the Chinese remainder theorem. They make the LCM
+valuations agree at the stated primes and give $B_k(m)/B_k(n)=p$.
+Let $n$ tend to infinity in its residue class and take $m$ in its class
+with $m+c$ immediately above or equal to $p^{1/k}(n+c)$. The difference
+is bounded by the common modulus. The strict increase of
+$P_k(t)/(t+c)^k$ for positive centers, obtained by pairing the factors
+about the center, gives $P_k(m)/P_k(n)>p$ and this ratio tends to $p$.
+All cross-block slopes tend to the irrational $p^{1/k}$, which rules out
+every fixed finite bound on their reduced numerators.
+\end{proof}

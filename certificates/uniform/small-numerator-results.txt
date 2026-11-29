@@ -1,0 +1,37 @@
+Lean 4.36.0
+'Erdos677UniformSlope.outside_numerator_dvd_short_lcm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Earlier-start base search
+N=300000000 minimum_k=15 max_prime_power_free_run=291 later_starts=652095014 anchored_pairs=1926430544 exact_checks=0 collisions=0
+
+Shorter-length base search
+k=2 min_n=0 max_n=10^11 min_gap=2 ratios=0 bands=0 slopes=0 carries=0 exact=0 collisions=0
+k=3 min_n=0 max_n=10^11 min_gap=3 ratios=1 bands=34 slopes=44 carries=15 exact=0 collisions=0
+k=4 min_n=0 max_n=10^11 min_gap=4 ratios=1 bands=33 slopes=60 carries=9 exact=0 collisions=0
+k=5 min_n=0 max_n=10^11 min_gap=5 ratios=7 bands=227 slopes=712 carries=47 exact=0 collisions=0
+k=6 min_n=0 max_n=10^11 min_gap=6 ratios=4 bands=131 slopes=516 carries=28 exact=0 collisions=0
+k=7 min_n=0 max_n=10^11 min_gap=7 ratios=22 bands=708 slopes=4269 carries=70 exact=0 collisions=0
+k=8 min_n=0 max_n=10^11 min_gap=8 ratios=13 bands=422 slopes=3008 carries=92 exact=0 collisions=0
+k=9 min_n=0 max_n=10^11 min_gap=9 ratios=31 bands=998 slopes=9579 carries=149 exact=0 collisions=0
+k=10 min_n=0 max_n=10^11 min_gap=10 ratios=37 bands=1150 slopes=12883 carries=129 exact=0 collisions=0
+k=11 min_n=0 max_n=10^11 min_gap=11 ratios=157 bands=4867 slopes=70410 carries=207 exact=0 collisions=0
+k=12 min_n=0 max_n=10^11 min_gap=12 ratios=121 bands=3754 slopes=59994 carries=202 exact=0 collisions=0
+k=13 min_n=0 max_n=10^11 min_gap=13 ratios=472 bands=14629 slopes=285159 carries=248 exact=0 collisions=0
+k=14 min_n=0 max_n=10^11 min_gap=14 ratios=337 bands=10451 slopes=222540 carries=281 exact=0 collisions=0
+k=15 min_n=0 max_n=10^11 min_gap=15 ratios=283 bands=8724 slopes=218716 carries=318 exact=0 collisions=0
+k=16 min_n=0 max_n=10^11 min_gap=16 ratios=202 bands=6238 slopes=169268 carries=347 exact=0 collisions=0
+k=17 min_n=0 max_n=10^11 min_gap=17 ratios=1822 bands=56178 slopes=1778813 carries=476 exact=0 collisions=0
+k=18 min_n=0 max_n=10^11 min_gap=18 ratios=850 bands=26244 slopes=897132 carries=495 exact=0 collisions=0
+k=19 min_n=0 max_n=10^11 min_gap=19 ratios=5467 bands=168652 slopes=6651680 carries=564 exact=0 collisions=0
+k=20 min_n=0 max_n=10^11 min_gap=20 ratios=3037 bands=93806 slopes=3952011 carries=600 exact=0 collisions=0
+k=21 min_n=0 max_n=10^11 min_gap=21 ratios=3280 bands=100830 slopes=4731336 carries=615 exact=0 collisions=0
+k=22 min_n=0 max_n=10^11 min_gap=22 ratios=4252 bands=126251 slopes=6423556 carries=679 exact=0 collisions=0
+
+Middle-range certificate
+r=7 first=300000001 last=1562100000 witnesses=6763237 probes=7740101 verified
+r=8 first=300000001 last=1000000000 witnesses=28998343 probes=33776782 verified
+r=8 first=1000000001 last=2500000000 witnesses=29233830 probes=32952035 verified
+r=8 first=2500000001 last=5500000000 witnesses=25190724 probes=27736748 verified
+r=8 first=5500000001 last=10726905040 witnesses=21357863 probes=23150680 verified
+
+All rational constants verified.

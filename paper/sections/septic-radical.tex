@@ -1,0 +1,143 @@
+\subsection{Diagonal weights, shifted squares, and a radical reduction}
+
+For any collision at length $k\ge2$, put $L=M_k(n)$,
+$d=m-n$, $s=m+n+k+1$, and $K_k=(k-1)!\Lambda_{k-1}$.
+For the diagonal and antidiagonal products $W_d,W_s$ of the grid weights,
+respectively, we have
+\begin{equation}\label{eq:grid-diagonal}
+ W_d\mid d,\quad d/W_d\mid (b-a)K_k,
+ \qquad W_s\mid s,\quad s/W_s\mid |b-(-1)^k a|K_k.
+\end{equation}
+The first divisibility uses the offsets directly. Also
+$d\mid a(P_k(m)-P_k(n))=(b-a)P_k(n)$. At a prime $\ell$, write
+$e=v_\ell(d)$, $E=v_\ell(L)$, and $c=\lfloor\log_\ell(k-1)\rfloor$.
+When $E\le c$ or $e\le c$, \eqref{eq:transport-defects} gives the
+claimed error bound. Otherwise the cell of the maximal power must be
+diagonal because $\ell^{\min(e,E)}>k-1$. Then $e\ge E$.
+If that cell is $(i,i)$ and $A(T)=P_k(T)/(T+i)$, put $w=v_\ell(A(n))$.
+All other factors have valuations at most $c$ and their valuations at
+$m$ are unchanged. In the divided difference
+$A(m)+(n+i)(A(m)-A(n))/d$, the first term has valuation $w$ and the
+second valuation at least $E+w-c>w$. Consequently
+$e=E+v_\ell(b-a)$, as $a,b$ are units at this prime. In particular this
+holds for $\ell>k-1$ dividing $\gcd(d,L)$. Replace $m$ by $-m-k-1$ and
+reverse its indices to prove the analogous assertions for $s$. At
+$k=7$, $K_7=43200$ and the lower bound
+on every cell weight forces at least seven distinct prime factors in
+each of $d,s$.
+
+Return to the length-seven setup and define
+$\Delta=b^2q^7-a^2p^7>0$ and $\mathcal B=\{-4,-3,0,5\}$.
+
+\begin{theorem}\label{thm:radical}
+Every length-seven collision satisfies
+\[
+ Y^{5533/10000}<D<Y^{26/45},\qquad
+ 10^{-5}Y^{268/45}<\Delta<10^6Y^{61269/10000}.
+\]
+Moreover $\gcd(D,pq)\mid3600$ and $\gcd(\Delta,L)\mid T_{a,b}<10^{72}$,
+where
+\[
+ T_{a,b}=\lcmop\left(\{60,30(b^{10}-a^{10})\}
+ \cup\{|b^2u^7-a^2v^7|:\ u,v\in\mathcal B,\ (u,v)\ne(0,0)\}\right).
+\]
+For any nonzero integer $c$ satisfying $4000|c|^4\le Y$,
+$(Y^2-c)/(X^2-c)$ cannot be a rational square. For $c=4$ the nonsquare
+conclusion also follows directly from $X\ge7$ and the slope estimate.
+\end{theorem}
+
+\begin{proof}
+For the product $W_*$ of the four cells at shifts $\pm2$, valuation
+comparison gives $W_*\mid D\mid 60^2W_*$ and $\gcd(D,pq)\mid60^2$.
+Indeed, at $\ell$ let $e=\lfloor\log_\ell 6\rfloor$ and $E=v_\ell(L)$.
+For $E\le e$, both shifted factors in either interval have valuation at
+most $e$. For $E>e$, the selected term is unique in each interval.
+If both are at shifts $\pm2$ then $v_\ell(D)=E+v_\ell(4)$, both normalized
+coordinates are units, and $v_\ell(W_*)=E$. Otherwise at least one
+shifted square has valuation at most $2e$. Equation \eqref{eq:k7-weight}
+and $Y>\sevenCutoff$ imply $D>Y^{5533/10000}$.
+
+For the other bound take $t=679$ and use the $2730$ monomials of total
+degree at most $392$ with $Y$-degree at most six. Require vanishing through
+order $678$ at each of the four cells, giving $2716$ equations.
+The local inverses use $T=P(X)/a$ and $P'(\pm2)=-120$. Clearing each
+coefficient of order $r$ by $120^{2r}$ gives integer entries. Rouch\'e
+on the radius-$1/4$ circles about $\pm2$ gives holomorphic inverse
+branches for $|T|\le1/8$ with modulus below three. The relevant lower
+bound on $|P|$ there is
+$19\cdot15\cdot11\cdot7\cdot3^2/4^7>60/8$.
+Cauchy's estimate bounds the scaled entries by
+$3^{392}(120^2\cdot 8)^{678}<10^{3654}$.
+Pigeonholing vectors of coefficients in $[0,10^{713310}]$ uses
+$195(2730-2716)>2716$ and $713310=195\cdot3658$ to give a nonzero $G$
+of that height. Its leading part is nonzero at $\alpha$, with the
+resultant lower bound $(60^6(128\cdot10^{713310})^6)^{-1}$.
+The slope estimate ensures $G(X,Y)\ne0$ for $Y>10^{4993201}$.
+By \eqref{eq:jet-div} and the relation between $D$ and $W_*$,
+$D^{679}<10^{723000}Y^{392}$. Since
+$679(26/45)-392=14/45$, the claimed upper bound follows.
+
+The logarithmic derivative of $H_7(u)/u^7$ gives, for $u\ge U>100$,
+$\sum_r r^2/(u(u-r))\ge42/u^2$. Integration yields
+$\log(\theta/(p/q))\ge3(1-(q/p)^2)/U^2$. The least possible $b/a$ is
+$6/5$, so $\theta>26/25$ and $p/q>33/32$ by the upper approximation
+bound. It follows that $3/(32U^2)<\theta-p/q<20/U^2$.
+The mean value theorem gives
+\[
+ \frac{21\,U^5}{32D^7}<\Delta<\frac{140b^2 U^5}{D^7}.
+\]
+Now $Y^2/8<U<Y^2$, and the exponents for $D$ give the stated bounds.
+
+If $\ell^E$ is assigned to $(i,j)$ with
+$(u,v)=(i^2-4,j^2-4)\ne(0,0)$, the integer $D^7\Delta$ is congruent to
+$b^2u^7-a^2v^7$ modulo $\ell^E$. Thus $v_\ell(\gcd(\Delta,L))$
+is bounded by its valuation. If both shifts are $\pm2$ and $\ell^E\le6$,
+use $60$. In the remaining case $a,b,p,q$ are $\ell$-units. Put
+$Q(Z)=P(Z)/(Z^2-4)$, so that $Q(\pm2)=\mp30$ and
+\[
+ p/q=(b/a)Q(X)/Q(Y)\equiv\pm b/a\pmod{\ell^{\max(0,E-v_\ell(30))}}.
+\]
+This bounds the smaller of $E$ and $v_\ell(\Delta)$ by
+$v_\ell(30(b^{10}-a^{10}))$. All constants in the lcm are nonzero since
+$\theta$ has degree seven. Its size is verified in
+\path{Erdos677RadicalConstants.py}.
+
+For the nonsquare statement suppose $|c|\le X^2/4$ and set
+$r=(Y+\sqrt{Y^2-c})/(X+\sqrt{X^2-c})$, $\tau=r+r^{-1}$.
+If the ratio of shifted squares is a rational square, then
+$\sqrt{(X^2-c)(Y^2-c)}$ is an integer and
+$\tau=2(XY-\sqrt{(X^2-c)(Y^2-c)})/c$.
+Comparison of the square-root factors gives $|r-Y/X|<2|c|/X^2$ and
+$|\tau-(\alpha+\alpha^{-1})|<6|c|/X^2$. Both traces lie in $[2,3]$.
+The degree-seven trace $\gamma=\alpha+\alpha^{-1}$ is a root of
+$R_0(z)=ab(z^7-7z^5+14z^3-7z)-(a^2+b^2)$.
+The integer $c^7R_0(\tau)$ is nonzero, and $|R_0'|<500000$ on $[2,3]$.
+Thus $X<2000|c|^4$, contradicting $Y\ge4000|c|^4$ and $X>Y/2$.
+Under this latter size hypothesis, the assumption $|c|\le X^2/4$
+is automatic. For $c=4$, $1<r<2$ gives $2<\tau<5/2$, excluding
+the required half-integer directly.
+\end{proof}
+
+\begin{theorem}[Conditional exclusion]\label{thm:conditional}
+Any collision produces pairwise coprime positive integers $A+C=B$ by
+dividing $(a^2p^7,\Delta,b^2q^7)$ by $g=\gcd(a^2p^7,b^2q^7)$. They satisfy
+\[
+ B>10^{49\,777\,767},\qquad
+ \rad(ABC)<10^8 B^{90203/101269}.
+\]
+In particular, the explicit inequality
+$B\le10^{1\,000\,000}\rad(ABC)^{11/10}$ restricted to these triples would
+exclude length seven globally.
+\end{theorem}
+
+\begin{proof}
+Since $(p,q)=1$, $g\mid(ab)^2\le3600$. The bounds for $D$ give
+$B>10^{-10}Y^{448/45}$ and $B<3600Y^{101269/10000}$.
+Also $p<\theta q$, $\rad(ab)\le30$, and the upper bound on $\Delta$
+give $\rad(ABC)<15120000 B/D^2$. Using the lower bound on $D$ and
+the upper bound on $B$ gives the displayed radical estimate. The
+proposed inequality would give
+$B^{20457/1012690}<10^{1\,000\,009}$, incompatible with the lower bound
+on $B$. The radical inequality used for this last implication is an
+additional hypothesis of explicit $abc$ type \cite{abc}.
+\end{proof}

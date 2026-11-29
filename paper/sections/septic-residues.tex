@@ -1,0 +1,176 @@
+\subsection{Resultants and the density of possible prime divisors}
+
+Define
+\begin{align*}
+ C(z,u)={}&42z^3(z+1)u^3+44z^2(z^2+z+1)u^2\\
+         &-465z(z^3+z^2+z+1)u-900(z^4+z^3+z^2+z+1),\\
+ K(t,w)={}&42w^3+44(t+1)w^2-465t(t+2)w-900(t+2)(t^2+t-1),\\
+ F_{a,b}(t)={}&(ab)^2(t^7-7t^5+14t^3-7t)-a^4-b^4 .
+\end{align*}
+Keep the contents of the two integer resultants
+\begin{align*}
+ S_{a,b}(x)&=\Res_z(a^2z^7-b^2,C(z,x^2-4)),\\
+ R_{a,b}(w)&=\Res_t(F_{a,b}(t),K(t,w)).
+\end{align*}
+
+\begin{theorem}\label{thm:residues}
+For every length-seven collision, with $B_*=(ab)^2(b^2-a^2)$, we have
+\begin{equation}\label{eq:residue-div}
+ \Delta\mid B_*\gcd\bigl(S_{a,b}(X),S_{b,a}(Y),R_{a,b}(U+V)\bigr).
+\end{equation}
+The primitive parts of $S_{a,b}$ and $R_{a,b}$ are irreducible of
+degrees $42$ and $21$. For each branch the primes where $S_{a,b}$ has a
+root have natural density
+\[
+ \delta=\frac{35(19/48)+1-(29/48)^7}{42}
+       =\frac{8703161124523}{24656870375424}=0.3529710378\ldots .
+\]
+Every prime factor of $\Delta$ outside the finite exceptions in
+\eqref{eq:residue-div} must belong to this set. In particular $1559$ is
+excluded in all $22$ branches. A set of positive density is excluded
+simultaneously in every branch.
+\end{theorem}
+
+\begin{proof}
+The polynomial identity
+$H_7(zu)-z^7H_7(u)=z^2(z-1)u^2C(z,u)$ gives
+\begin{equation}\label{eq:residue-integer}
+ a^2p^2(p-q)q^4 C(p/q,U)=\Delta(U+4)(U+3)^2(U-5)^2.
+\end{equation}
+For $\ell\mid ab$, the two terms of $\Delta$ have distinct valuations
+and $v_\ell(\Delta)\le2v_\ell(ab)$, since $ab\mid60$ and $(p,q)=1$.
+For $\ell\nmid ab$, write $e=v_\ell(\Delta)>0$ and $c=v_\ell(b^2-a^2)$.
+Then $p,q$ are units, and $e>c$ implies $v_\ell(p-q)\le c$ from the
+definition of $\Delta$. Thus $z=p/q$ is a common root modulo $\ell^{e-c}$
+of $a^2z^7-b^2$ and $C(z,U)$. Use the resultant B\'ezout identity to
+obtain the bound with $S_{a,b}(X)$ and interchange the intervals to get
+the one with $S_{b,a}(Y)$. For $t=z+z^{-1}$ and $w=(z+1)U=U+V$, the
+identities
+\[
+ (z+1)^2 C(z,U)=z^3K(t,w),\qquad
+ t^7-7t^5+14t^3-7t=z^7+z^{-7}
+\]
+give the third divisibility at every such prime power. The primitive
+degrees and irreducibility are verified by exact integer factorization.
+
+For the density, let $z_0^7=(b/a)^2$, $k_0=\QQ(z_0)$ and
+$E=k_0(\zeta_7)$. The field $E$ is the degree-$42$ splitting field of
+the pure septic, with group $\AGL_1(\FF_7)$ acting on $z_i=z_0\zeta_7^i$.
+The six roots of each $C(z_i,x^2-4)$ form three sign pairs. Over $k_0$
+the group of the first sextic embeds in $W=(C_2)^3\rtimes S_3$.
+For $r\equiv2,4\bmod7$, the unique root of the pure septic over $\FF_r$
+selects a degree-one prime of $k_0$. In each branch the first three
+columns of Table~\ref{tab:frob-witnesses} give these factor degrees.
+\[
+\begin{array}{c|ccc}
+ &r_6&r_T&r_F\\ \hline
+ C(z,u)&3&1+2&1+1+1\\
+ C(z,x^2-4)&6&1+1+2+2&1+1+1+1+2
+\end{array}
+\]
+These reductions are squarefree. The first two give a three-cycle
+and a transposition on the pairs, and the third flips exactly one
+pair. Conjugates give all flips and the group is $W$.
+
+Its abelianization is $(C_2)^2$, detected by the signs on the three
+pairs and on the six roots. A nontrivial intersection of this splitting
+field with the cyclic degree-six field $E/k_0$ could only have degree
+two. But the Frobenius elements at $r_T,r_F$ are trivial on this
+quadratic subfield of $E$, since both are quadratic residues modulo
+seven. Their two signs are $(1,0),(0,1)$, excluding such an intersection.
+Hence each sextic still has group $W$ over $E$.
+
+Let $N$ be the compositum over $E$ of the seven sextic splitting
+fields. Its group over $E$ is a subdirect product of the seven copies
+of $W$. At the primes of the last column of the table, all seven
+values $z_i$ reduce to distinct roots in $\FF_r$. Compute the sign
+vector $(3-c_i,6-d_i)_{i=0}^6$ modulo two, where $c_i,d_i$ are the
+factor counts for $C(z_i,u)$ and $C(z_i,x^2-4)$, respectively. Ordering
+the seven values by successive multiplication by a primitive seventh
+root, we adjoin their affine permutations. Binary elimination gives
+rank $14$ in every branch. Thus $\Gal(N/E)$ surjects on $(W_{\rm ab})^7$.
+A proper subdirect product is impossible. In an induction over the
+factors, Goursat's lemma would give a nontrivial common quotient of
+$W^{j-1}$ and $W$. The quotient is solvable and thus has a nontrivial
+abelian quotient, contradicting the independence of the signs.
+
+Since $S_{a,b}$ is separable of degree $42$, each of its roots belongs
+to exactly one sextic. The stabilizer of a root fixes its corresponding
+$z_i$, so $N$ is the splitting field of $S_{a,b}$. Its action on the
+roots is the full $W^7\rtimes\AGL_1(\FF_7)$ by the group orders.
+Inside $W$, the fixed-root proportion is
+$(1/6)(7/8)+(1/2)(1/2)=19/48$ by considering the types of the
+permutation on the three pairs. Among the affine permutations of the
+seven $z_i$, six have no fixed point, 35 have one, and the identity
+fixes all seven. In the last case the seven tests in $W$ are independent.
+This yields the stated density by Chebotarev \cite{cheb}.
+
+For $\ell=1559$, the sextic over the unique root of the pure septic
+has no root in every branch and $1559\nmid B_*$. The reductions of all
+22 degree-$42$ primitive resultants at $1559$ are also squarefree of
+full degree, so this prime is unramified in their common splitting
+field. Its conjugacy class therein yields a positive-density set of
+primes with the same exclusion in all branches, up to the fixed
+exceptions. For $b/a=2$ one additional explicit obstruction is $37$.
+The only root of $z^7=4$ is $3$ modulo $37$, and $C(3,x^2-4)$ has no root.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}c r r r l@{}}
+\toprule
+$b/a$&$r_6$&$r_T$&$r_F$&Completely split primes for the sign rank\\
+\midrule
+$2$&37&23&401&631, 673, 953\\
+$3$&53&11&109&757, 883\\
+$4$&53&11&79&631, 673\\
+$5$&67&107&11&827, 883, 2591\\
+$6$&263&79&11&43, 463, 2339\\
+$10$&109&191&11&211, 449\\
+$12$&149&263&11&421, 491\\
+$15$&163&11&67&211, 617\\
+$20$&53&23&79&127, 197\\
+$30$&109&11&137&29, 547\\
+$60$&137&67&11&281, 1163, 1583\\
+$3/2$&151&11&163&211, 1009\\
+$5/2$&107&11&191&463, 1093\\
+$15/2$&191&67&359&379, 743, 1163\\
+$4/3$&151&373&11&71, 547\\
+$5/3$&79&359&149&379, 491\\
+$10/3$&107&11&53&197, 701\\
+$20/3$&37&11&23&211, 239\\
+$5/4$&107&11&233&1009, 1877, 2381\\
+$15/4$&149&23&11&127, 1303\\
+$6/5$&53&457&11&113, 2437\\
+$12/5$&53&263&151&337, 449\\
+\bottomrule
+\end{tabular}
+\caption{Finite-field witnesses for the joint Galois group.}
+\label{tab:frob-witnesses}
+\end{table}
+
+The root test describes the residual equations locally away from
+another explicit finite set. Discard primes dividing the leading
+coefficient or discriminant of $S_{a,b}$, $210ab(b^{10}-a^{10})$, or
+one of the nonzero constants $b^2u_0^7-a^2v_0^7$ in
+Theorem~\ref{thm:radical}. A root of $S_{a,b}$ then selects a unique
+residual pair $(z,x)$ and lifts to $\ZZ_\ell$ by Hensel's lemma. Put
+$u=x^2-4$, $v=zu$. If $u=0$ in the residue field, $C(z,0)=0$ forces
+$z^5=1$, contrary to the excluded constant $b^{10}-a^{10}$. If $H_7(u)=0$
+otherwise, then $H_7(v)=0$ as well, and the excluded shifts give a
+contradiction. Hence $y=(b/a)P(x)/(v(v+3)(v-5))$ is defined over
+$\ZZ_\ell$, with $y^2=v+4$, $aP(y)=bP(x)$, and $b^2u^7=a^2v^7$.
+Thus an allowed prime can have compatible solutions at all its
+powers even though a global integer pair has yet to be found or ruled out.
+
+The set of integers having prime factors only in the allowed set and
+the finite exceptions has counting function
+$H(\log H)^{-1+\delta+o(1)}$ as an upper bound.
+Indeed, let $f$ be its indicator, which is completely multiplicative.
+Expanding $\log n$ as a sum over prime powers gives
+$\sum_{n\le H}f(n)\log n\ll H\sum_{n\le H}f(n)/n$ by the Chebyshev bound.
+The Euler product for the last sum is at most $(\log H)^{\delta+o(1)}$
+by partial summation and the prime density. Separate $n\le\sqrt H$ to
+obtain the asserted upper bound. This sieve bounds the possible
+values of $\Delta$, while the full conjecture requires excluding
+the simultaneous integral solutions of the LCM and product equations.

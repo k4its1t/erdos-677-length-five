@@ -1,0 +1,177 @@
+\subsection{The geometry and Mordell--Weil ranks of the product curves}
+
+Let $C_{b/a}$ be the projective curve of $aP(Y)=bP(X)$, let $I$ be its
+central involution, and write $D_{b/a}=C_{b/a}/\langle I\rangle$.
+
+\begin{theorem}\label{thm:k7-rank}
+Each $C_{b/a}$ is a smooth plane septic of genus $15$. Its Jacobian
+splits up to isogeny over $\QQ$ into geometrically simple factors of
+dimensions $6$ and $9$. There is no nonconstant morphism over
+$\overline{\QQ}$ from $C_{b/a}$ to a smooth curve of genus $1$ through $5$.
+For the genus-six quotient $D_{b/a}$,
+$\End_{\overline{\QQ}}\Jac(D_{b/a})=\ZZ$ and the geometric
+N\'eron--Severi rank equals one. The automorphism groups of $C_{b/a}$ and
+$D_{b/a}$ over $\overline{\QQ}$ are $\{1,I\}$ and $\{1\}$, respectively.
+The certified rank lower bounds are
+\[
+\begin{array}{c|c|c}
+ \text{Branches}&\rank\Jac(D_{b/a})(\QQ)\text{ at least}
+      &\rank\Jac(C_{b/a})(\QQ)\text{ at least}\\ \hline
+ 9&7&16\\
+ 10&8&17\\
+ 3&9&18
+\end{array}
+\]
+The last row consists of $b/a=4,4/3,6/5$.
+\end{theorem}
+
+\begin{proof}
+The critical-value resultant is
+$\Res_Z(P'(Z),P(Z)^2-S)=R(S)^2$, where
+\[
+ R(S)=823543S^3-8131898880S^2+5276639821824S-619173642240000.
+\]
+For a prime $\ell>7$ coprime to $ab$, coprimality of $R(S)$ and
+$R((b/a)^2S)$ modulo $\ell$ rules out affine singularities. The equation
+at infinity is $aY^7=bX^7$ and has seven distinct points. A good prime of
+this type is verified for each branch. The involution fixes those points
+and the affine origin, so Riemann--Hurwitz gives genus six for the
+quotient. The complementary Jacobian factor has dimension nine.
+
+For a good prime $\ell$, the Hasse--Witt matrix of the plane equation
+$F$ has entries given by coefficients of $F^{\ell-1}$ with exponent
+$\ell(i,j,k)-(i',j',k')$, with each triple positive and summing to seven
+\cite{adamsperber,achterhowe}. The involution gives the sign $(-1)^k$
+on the corresponding blocks. For either block let $d$ be its dimension.
+By the Frobenius congruence on $H^1(\mathcal O)$ its characteristic
+polynomial $h$ satisfies $f_\ell(T)\equiv T^dh(T)\bmod\ell$ for the
+Weil polynomial $f_\ell$ of that factor. The certificates find a
+prime $\ell\le239$ with $h$ irreducible for every branch and each block.
+The $d$ roots of $h$ are the distinct reductions of the unit roots.
+Every rational factor of $f_\ell$ contains a unit root because the
+root sets are stable under complex conjugation $\pi\mapsto\ell/\pi$.
+Thus irreducibility of $h$ gives irreducibility of $f_\ell$.
+
+If two distinct Frobenius roots have quotient a root of unity of
+order $e$, then $\varphi(e)\le(2d)(2d-1)$ by the degree of the field of
+the ordered root pair. The two roots have equal valuations and can
+both be taken as units after replacing them by $\ell/\pi$ if needed.
+Put $B_d=\lcmop\{e:\varphi(e)\le(2d)(2d-1)\}$ and
+$M=\gcd(B_d,\ell^d-1)$. For $\xi$ the class of $T$ in $\FF_\ell[T]/(h)$,
+each certificate checks $\xi^{(\ell^j-1)M}\ne1$ for $1\le j<d$.
+This rules out the quotient after reduction. Therefore the Frobenius
+polynomial remains irreducible under every finite extension and proves
+absolute simplicity \cite{howezhu}. Good reduction then gives absolute
+simplicity in characteristic zero. A curve map to positive genus gives
+a quotient of its Jacobian, so a target genus below six is impossible.
+
+For the rank lower bounds use the $49$ rational grid points. At a
+smooth affine point the adjoint forms are
+\[
+ \omega_{ij}=\frac{X^iY^j\,dX}{aP'(Y)}=\frac{X^iY^j\,dY}{bP'(X)},
+ \qquad i,j\ge0,\quad i+j\le4.
+\]
+For two grid points $(r,s),(r,s')$ in a common column, fix a prime
+$\ell\in\{2,3,5\}$ and put $v=\operatorname{ord}_\ell(s'-s)>0$,
+$E=\operatorname{ord}_\ell P'(r)$ and
+$h_1=1+\max_{x\ne r}\operatorname{ord}_\ell(r-x)$ over the other roots
+of $P$. Then $P(r+\ell^{h_1}u)/\ell^{E+h_1}$ has a unit linear
+coefficient and the coefficient of $u^d$ is divisible by $\ell^{d-1}$.
+Its inverse $u(z)$ has the same divisibility, by scaling the series
+and inverting with unit linear coefficient. For the pairs used in the
+certificate, $Z(t)=aP(s+\ell^v t)/(b\ell^{E+h_1})$ is integral.
+Thus $X=r+\ell^{h_1}u(Z(t))$, $Y=s+\ell^vt$ is an analytic disk on
+$|t|_\ell<\ell^{1/7}$ containing the two points. The degree of $Z$ is
+at most seven and the inverse series converges on $|z|_\ell<\ell$.
+Use the swapped chart for pairs on a common row. Local abelian
+integration on these disks is given by termwise integration even at
+bad reduction \cite[Lemma~3.23]{krzb}. In the normalized pullback of
+$\omega_{ij}$, terms coming from degree $d$ in $z$ contribute to the
+integral with valuation at least $d-\lfloor\log_\ell(7d+5)\rfloor$.
+This uses the $\ell^d$ divisibility of coefficients of
+$(r+\ell^{h_1}u(z))^i u'(z)$. It certifies the truncations. At
+$\ell=2$, exact modular elimination of the logarithms gives rank
+$15$, with ranks $6$ and $9$ on the two eigenspaces.
+
+On $B=\Jac(D_{b/a})$, let $Q_1,\ldots,Q_N$ be the projected differences
+of grid points and $K$ the kernel of the logarithm on their
+$\ZZ_\ell$-coefficient vectors. Minimal-valuation pivot elimination on
+the six logarithm coordinates computes a basis for $K$ modulo $\ell$.
+The logs here use a common multiplier $\ell^{10}$ to preserve relative
+scales. At each step a pivot of valuation $d$ determines the elimination
+coefficient modulo $\ell^{100-d}$, and multiplication by its pivot row
+restores the precision, since that row is divisible by $\ell^d$.
+The recorded pivots all have valuation below $99$.
+At a good prime $p\ne\ell$, put $N_p=|B(\FF_p)|$. Reduction followed by
+$[N_p/\ell]$, when $\ell\mid N_p$, has image of dimension at most one
+over $\FF_\ell$, since a nonzero image forces the $\ell$-Sylow subgroup
+to be cyclic. Suppose the resulting reductions on $K$ have combined
+rank $t_1$, and put $u_1=\min_p\operatorname{ord}_\ell N_p$ over the good
+primes used for the torsion bound. The kernel on the group generated by
+the $Q_i$ has free rank $\rank\langle Q_i\rangle-6$. Its torsion needs
+at most $u_1$ generators by prime-to-$p$ torsion injection. Hence
+\begin{equation}\label{eq:k7-rank-increase}
+ \rank B(\QQ)\ge6+\max(0,t_1-u_1).
+\end{equation}
+The rank certificate uses $\ell=2,3,5$ and reports the strongest bound
+per branch. Adding the rank-nine lower bound in the negative eigenspace
+gives the stated table.
+
+For the reduction orders, the quotient count is half the sum of the
+counts on $C$ and its twist by $I$. For a nonsquare $\delta$ the latter
+uses the polynomial $z(\delta z^2-1)(\delta z^2-4)(\delta z^2-9)$.
+The counts use a frequency table of polynomial values and the seven
+directions at infinity, then Newton identities up to extension degree
+six. At $p=29,31,37$ on the two branches with missing ranks, five counts
+give the real Weil polynomial up to a constant. Hasse--Witt fixes this
+constant modulo $p$. Sign changes at the critical points and at
+$\pm2\sqrt p$ give an enclosing interval for it. Multiplication of
+known classes rules out all but one candidate order, which fixes
+the order exactly for \eqref{eq:k7-rank-increase}.
+The quotient Jacobian computations use the line bundle $\mathcal L$
+of degree $14$ whose pullback is $\mathcal O_C(4)$ and the divisor $D_0$
+cut out by $(X^2-1)^2$. Write $V_i=H^0(D,\mathcal L^i)$ and
+$W_E=H^0(D,\mathcal L^2(-E))$ for an effective divisor of degree $14$.
+Products and quotients of these spaces give the class $[E-D_0]$ and
+its group operations by the Khuri--Makdisi method \cite{km}.
+The product spaces and quotient spaces are checked to have dimensions
+$23$ and $9$, respectively, so the subspace sampling in the code cannot
+change the resulting operations. Four jets at each of the 25 quotient
+grid points embed every $V_i$ used in the computation, since their
+total degree is $100$ and $\deg\mathcal L^i\le84$. The zero-class test
+is the nonvanishing of $\{s\in V_1:sV_1\subset W_E\}$.
+
+Lastly, for each $D$ two good primes $p\le19$ give irreducible Weil
+polynomials for which the quotients of distinct roots are not roots of
+unity. The check raises the roots to an exponent divisible by every
+order with $\varphi(e)\le132$ and verifies separability of the resulting
+characteristic polynomial at an auxiliary prime. By Tate's theorem
+\cite{tate}, the geometric reduction endomorphism algebras are the CM
+fields $\QQ(\pi_p)$. The Rosati-fixed algebras have degree six and are
+$\QQ(\pi_p+p/\pi_p)$. One such real polynomial has a squarefree reduction
+of degrees $1,5$, ruling out proper subfields of degrees $2,3$ by the
+five-cycle. The two real fields have distinct discriminant square
+classes. The specialization embeddings therefore force the rational
+Rosati-fixed algebra in characteristic zero to be $\QQ$. A larger
+geometric endomorphism algebra would be imaginary quadratic. In either
+reduction, if this field were $\QQ(\sqrt d)$, then for
+$\tau=\pi_p+p/\pi_p$, the element $\tau^2-4p$ would have square class $d$
+in the real sextic. Its norm would be a rational square. The certificate
+exhibits a nonsquare norm at one of the two primes, so the geometric
+endomorphism ring is $\ZZ$ and the N\'eron--Severi rank is one.
+
+The map $Y/X$ is trigonal on $D$. A degree-two map as well would give,
+by coprimality of the degrees, a birational image of genus at most two
+in $\mathbb P^1\times\mathbb P^1$. Hence $D$ is nonhyperelliptic. Its
+canonical embedding and the scalar actions $\pm1$ on its Jacobian show
+that its automorphism group is trivial. An automorphism of $C$ commutes
+with $I$ because $I$ is central on the product of nonisogenous simple
+factors and the action on the Jacobian is faithful. It descends to $D$
+and hence belongs to the deck group
+$\{1,I\}$, as claimed.
+\end{proof}
+
+In particular $C$ has no Galois cover of $\mathbb P^1$. The usual
+rank inequality for classical Chabauty fails on both curves. On $D$
+the standard quadratic Chabauty threshold $r<g+\rho-1$ also fails,
+since $g=6$ and $\rho=1$ \cite{bd}.

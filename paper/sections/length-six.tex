@@ -1,0 +1,246 @@
+\section{Length six}\label{sec:k6}
+
+Put $H_6(U)=(U-1)(U-9)(U-25)$ and $S_6=\{1,9,25\}^2$.
+The valuation formula of Section~\ref{sec:transport} gives
+\[
+ B_6(n)=12\,2^{[n\bmod4\in\{2,3\}]}5^{[n\bmod5=4]},\qquad
+ 64P_6(n)=H_6((2n+7)^2).
+\]
+Therefore equal LCMs require $H_6(V)=tH_6(U)$, with
+$U=(2n+7)^2$, $V=(2m+7)^2$, and $t\in\{2,5/2,5,10\}$.
+The following classification concerns the original affine coordinates.
+
+\begin{theorem}\label{thm:k6-integral}
+For each listed $t$ the integral points of $H_6(V)=tH_6(U)$ consist of
+$S_6$ and the additional points in its row.
+\begin{center}
+\begin{tabular}{c l r}
+\toprule
+$t$ & Points outside $S_6$ & Total\\
+\midrule
+$2$ & $(105,129),\ (289,361),\ (1089,1369)$ & 12\\
+$5/2$ & $(169,225)$ & 10\\
+$5$ & $(64,100)$ & 10\\
+$10$ & $(137,281)$ & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The only points in the table with two odd square coordinates of size
+at least 49 are $(169,225)$, $(289,361)$ and $(1089,1369)$. Substituting
+in the original LCM gives the three length-six rows of Theorem~\ref{thm:short}.
+
+\subsection{Weierstrass charts and the rational point groups}
+
+For a fixed $t$, put
+\[
+ U_0=1+\frac{32}{1+t},\qquad V_0=1+\frac{32t}{1+t},\qquad
+ \ell=V-1-t(U-1).
+\]
+On $\ell=0$, $H_6(V)-tH_6(U)=t(t-1)(U-1)^2((1+t)(U-1)-32)$.
+The only integral point on this line is $(1,1)$. Off the line write
+$z=(U-U_0)/\ell$, so that $U=U_0+z\ell$ and $V=V_0+(1+tz)\ell$.
+With
+\begin{align*}
+ A(z)&=(1+tz)^3-tz^3,\\
+ B(z)&=(3V_0-35)(1+tz)^2-t(3U_0-35)z^2,\\
+ C(z)&=H_6'(V_0)(1+tz)-tH_6'(U_0)z,
+\end{align*}
+the equation is $A\ell^2+B\ell+C=0$. Set $W=2A\ell+B$ and
+$c_0=-768t(t-1)(t+1)$. Then $W^2=B^2-4AC$, and
+\begin{equation}\label{eq:k6-chart}
+ x=(c_0z/64-\rho)/d^2,\qquad y=c_0 W/(512d^3)
+\end{equation}
+give the model $y^2=f(x)=x^3+p_ex^2+q_ex+r_e$ in the next table.
+The coefficient $A(z)$ is nonzero at every rational $z$, because $t$
+is no rational cube. Thus the inverse chart recovers $U,V$ from every
+finite rational point by setting $\ell=(W-B)/(2A)$. It suffices to add
+$(1,1)$ separately and test integrality in this chart.
+
+\begin{center}
+\begin{tabular}{c r r r c}
+\toprule
+$t$ & $p_e$ & $q_e$ & $r_e$ & $(d,\rho)$\\
+\midrule
+$2$   & $-1$ & $-65$   & $261$   & $(2,4)$\\
+$5/2$ & $1$  & $-1633$ & $32963$ & $(1,22)$\\
+$5$   & $-1$ & $-408$  & $6912$  & $(2,192)$\\
+$10$  & $1$  & $-1633$ & $97763$ & $(2,988)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Magma V2.30-1, with the class-group proof bound set to the Minkowski
+bound, returns the complete group with invariants $(0,0,0)$ in each case.
+The certificate checks both the rank and completeness flags, and verifies
+a unimodular change of basis to the generators used in the enumeration.
+The following basis is certified before the final change of basis.
+\[
+\begin{array}{c|lll}
+ t&\multicolumn{3}{c}{\text{Generators}}\\ \hline
+ 2&(-7,-18)&(13,38)&(5,6)\\
+ 5/2&(-1,-186)&(23,90)&(158,1935)\\
+ 5&(-24,-48)&(-276/25,12468/125)&(-18,-90)\\
+ 10&(221/4,3387/8)&(14,279)&(383,-7470)
+\end{array}
+\]
+The PARI/GP certificate independently checks the ranks and torsion.
+We write $(G_1,G_2,G_3)$ for the basis used in the following computations.
+
+\subsection{An upper bound on the real logarithm}
+
+Let $T=10^{20}$ and $\alpha=t^{1/3}$. Translating the two coordinates by
+$X_0=3U-35$, $Y_0=3V-35$ gives
+$27H_6(U)=X_0^3-1344X_0-10240$. For $w=|X_0|\ge100$, put
+$\sigma=\operatorname{sgn}(X_0)$ and $s=\sigma Y_0$. The cubic
+$g_\sigma(Z)=Z^3-1344Z-\sigma 10240$ satisfies
+$g_\sigma(s)=t g_\sigma(w)$. Its two critical points show $s>w$.
+The difference $g_\sigma(\alpha w)-t g_\sigma(w)$ is
+$1344(t-\alpha)w+\sigma10240(t-1)>0$. Here $t-\alpha\ge(t-1)/2$.
+Using the derivative on $[w,\alpha w]$ gives
+$0<\alpha w-s\le4350/w$, hence $|V-\alpha U|<40$.
+
+When $|U|\ge T$, write $D=\ell/U$ and $D_0=\alpha-t$.
+Then $|V|\le4|U|$, $|D-D_0|\le49/|U|$, $|D|\ge1/4$, and $|D_0|\ge1/2$.
+The limiting chart coordinates are
+\[
+ z_\infty=1/D_0,\qquad x_\infty=(c_0z_\infty/64-\rho)/d^2,
+ \qquad y_\infty=\frac{c_0 N_0}{512d^3D_0^2},
+\]
+where $N_0=(35-3V_0)\alpha^2-t(35-3U_0)$. Indeed,
+\[
+ J_a(Z)=(Z-a)H_6'(Z)-3H_6(Z)
+      =(35-3a)Z^2+(70a-518)Z+675-259a
+\]
+gives $W=(J_{V_0}(V)-tJ_{U_0}(U))/\ell^2$ by differentiation along
+the line from $(U_0,V_0)$. The bounds on $D$ give
+$|z-z_\infty|<2000/|U|$ and $|x-x_\infty|\le10^8/|U|$.
+The normalized numerator in the expression for $W$ differs from $N_0$
+by at most $72000/|U|$. With $|N_0|\le1900$ and $|D_0|\le10$ this gives
+$|y-y_\infty|<10^{12}/|U|$.
+
+The four discriminants are negative, so $E_t(\RR)$ is connected.
+Let $\phi(P)\in[0,1)$ be its real logarithm divided by the real period
+$\omega$, using $\omega^{-1}\int_x^\infty dx/\sqrt{f(x)}$ on $y>0$.
+On $y<0$ use the complementary value. The interval calculation checks
+$|y_\infty|>2$, $f(x)>1$ for $|x-x_\infty|\le10^{-12}$, and
+$0.01<\omega<10$. If $P=\sum_{i=1}^3 m_iG_i$ and $Q_\infty=(x_\infty,y_\infty)$,
+these facts give
+\begin{equation}\label{eq:k6-log}
+ 0<|L_e/\omega|\le10^{10}/|U|,\qquad
+ L_e/\omega=m_0+\sum_{i=1}^3m_i\phi(G_i)-\phi(Q_\infty).
+\end{equation}
+Here $m_0\in\ZZ$ and $|m_0|\le3\max_i|m_i|+1$.
+Nonvanishing follows from $x_\infty\notin\QQ$, since it is a
+nondegenerate fractional linear transform of the cubic irrational $\alpha$.
+
+\subsection{Heights, initial bounds, and exact enumeration}
+
+Write $h_x(P)=h(1:x(P))$ and
+$\hhat(P)=\frac12\lim_{j\to\infty}4^{-j}h_x(2^jP)$.
+For a primitive coordinate pair $(X,Z)$ the duplication polynomials are
+\begin{align*}
+ F&=X^4-2q_eX^2Z^2-8r_eXZ^3+(q_e^2-4p_er_e)Z^4,\\
+ G&=4Z(X^3+p_eX^2Z+q_eXZ^2+r_eZ^3).
+\end{align*}
+Univariate B\'ezout identities in the charts $X=1$ and $Z=1$ give integer
+linear combinations of $F,G$ equal to $D_B X^7$ and $D_B Z^7$ after
+homogenization. The common factor of $F,G$ divides $D_B$. The sum of
+absolute coefficients in the B\'ezout identities and in the duplication
+polynomials is bounded by $2^{240}<e^{180}$ in the relevant bounds.
+Telescoping this height difference gives $|\hhat(P)-h_x(P)/2|<30$.
+Exact rational duplication through seven steps at $G_i$ and $G_i+G_j$
+gives height intervals of radius less than $30/4^7$. Sylvester's
+criterion applied to the pairing matrix minus $\lambda I$ gives
+$\hhat(P)\ge\lambda\norm{\mathbf m}^2$, with $\lambda$ in the table below.
+The integral chart gives $h_x(P)\le\log(10^{10}\max(T,|U|))$.
+For $|U|\le T$ this yields $\hhat(P)<65$. For $|U|\ge T$, it gives
+\begin{equation}\label{eq:k6-quadratic}
+ \log|L_e/\omega|\le120-2\lambda\norm{\mathbf m}^2.
+\end{equation}
+
+For the initial coefficient bound assume $M=\max_i|m_i|\ge10^{200}$.
+Apply David's theorem \cite[Theorem~2.1]{david} to the real period, the
+three generator logarithms, and the logarithm of $Q_\infty$.
+The base field has degree three. Take $B_D=4M+4$,
+$\log V_i=1000$, and $\mathcal E=e$. In the short Weierstrass form use
+$x'=(x+p_e/3)/4$, $y'=y/4$, which preserves $dx/y$. The coefficient
+certificate checks $h(1:g_2:g_3:j)<100$, $h_x(G_i)<20$, and $h_x(Q_\infty)<30$.
+The last bound uses $h(\alpha)=\log b/3$ when $t=b/a$ is reduced and
+the fractional linear coefficients of $x_\infty$ have total size $<2^{40}$.
+The duplication bound applies place by place and gives projective
+canonical heights below $225$ for David's input. The period lattice has
+covolume $\omega\omega^*/2$, where $i\omega^*$ is the primitive imaginary
+period. Connectedness of $E_t(\RR)$ gives the index-two period lattice
+over the lattice of pure real and imaginary periods. The period
+calculation gives $2\pi\omega/\omega^*<1000$.
+Together with $3\log B_D\ge1000$ and $\log B_D>100e$, these verify the
+size constraints of the theorem.
+Its leading constant is bounded by
+$3\cdot10^{36}4^{50}6^{108}3^{12}1000^5<10^{200}$, giving
+\[
+ \log|L_e|>-10^{200}(\log B_D+3)(\log\log B_D+103)^6.
+\]
+Equation \eqref{eq:k6-quadratic} gives the competing upper bound
+$123-M^2/500$. The inequalities are incompatible at $M=10^{200}$
+and remain so as $M$ increases, since the logarithmic derivative
+with respect to $\log M$ of the quadratic expression in $M$ exceeds
+two and that of the displayed logarithmic bound is less than one.
+
+For completeness, let $e_0$ be the real root of $f$, set
+$b_0=3e_0+p_e$, $c_1=f'(e_0)>0$, and $\mu=(1-b_0/(2\sqrt{c_1}))/2$.
+The substitution $x=e_0+w^2$, $\theta=2\arctan(w/c_1^{1/4})$ gives
+\[
+ \frac{dx}{\sqrt{f(x)}}=\frac{c_1^{-1/4}d\theta}{\sqrt{1-\mu\sin^2\theta}},
+ \qquad \omega=4c_1^{-1/4}K(\mu),\quad
+ \omega^*=4c_1^{-1/4}K(1-\mu).
+\]
+The imaginary-period formula comes from the real period of the quadratic
+twist. On $y>0$, the normalized logarithm is
+$1/2-F_{\rm ell}(\theta\mid\mu)/(4K(\mu))$. Arb encloses these quantities
+at 3800 bits and every lattice rounding is required to be unique.
+
+For a coefficient bound $M$, choose an integer scale $N$. The row basis
+of the lattice consists of $(\mathbf e_i,[N\phi(G_i)])$ and
+$(0,0,0,N)$, with target $\mathbf v=(0,0,0,[N\phi(Q_\infty)])$.
+Brackets indicate nearest integer. After LLL, verify the unimodular
+change to the basis $B_L$ and use the exact lower bound
+\[
+ \delta^2=\max_i\frac{\dist((\mathbf v B_L^{-1})_i,\ZZ)^2}
+                          {\norm{(B_L^{-1})_{:,i}}^2}
+\]
+for squared Euclidean distance by duality. Rounding contributes at most
+$(3M+1)/2$ to the last coordinate. Hence if
+$R=\lfloor\sqrt{\delta^2-3M^2}\rfloor-(2M+1)>0$, then
+$|NL_e/\omega|\ge R$. Equation \eqref{eq:k6-quadratic} updates the bound
+to $\norm{\mathbf m}^2\le(120+\log N-\log R)/(2\lambda)$.
+Combining the iterated bounds with $65/\lambda$ for the central region
+gives the following certificate. This reduction follows the general
+elliptic-logarithm method for cubics \cite{sdw}.
+\[
+\begin{array}{c|c|r|r}
+ t & \lambda & \text{Bound on }\norm{\mathbf m}^2 & \text{Vectors}\\ \hline
+ 2   &43/200&319&23847\\
+ 5/2 &59/200&231&14771\\
+ 5   &29/100&235&15203\\
+ 10  &29/100&235&15203
+\end{array}
+\]
+For each of the $69024$ vectors, the program evaluates the rational point
+by exact group arithmetic, applies the inverse of \eqref{eq:k6-chart},
+and checks both denominators. The result, including the exceptional
+point, is precisely Theorem~\ref{thm:k6-integral}.
+
+\subsection{Congruences at length six}
+
+Before imposing integrality in the original real range, all four
+ratios admit simultaneous product and defect congruences for arbitrary
+modulus. For $t=2,5/2,5,10$ use the respective integer starts
+$(5,6),(3,4),(-5,-1),(-4,-1)$, with $B_6$ extended periodically.
+Add suitable multiples of $20Q$ independently to the two starts to make
+them arbitrarily large and disjoint, preserving the product equation
+modulo $Q$ and the defect ratio. Working modulo $120Q$ before division
+gives actual LCM congruence modulo $Q$. These reductions are formalized
+in \texttt{Erdos677Farey.lean}. The covering of the four affine integral
+point sets is the explicit hypothesis \texttt{IntegralCover} in the
+Lean classification module.

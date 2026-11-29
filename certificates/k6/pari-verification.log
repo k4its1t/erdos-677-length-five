@@ -1,0 +1,4 @@
+[0, -1, 0, -65, 261] rank interval = [3, 3] torsion order = 1 field polynomial = x^3 + 14*x - 6 class-group certificate = 1
+[0, 1, 0, -1633, 32963] rank interval = [3, 3] torsion order = 1 field polynomial = x^3 + 70*x - 90 class-group certificate = 1
+[0, -1, 0, -408, 6912] rank interval = [3, 3] torsion order = 1 field polynomial = x^3 + 35*x - 60 class-group certificate = 1
+[0, 1, 0, -1633, 97763] rank interval = [3, 3] torsion order = 1 field polynomial = x^3 + 70*x - 270 class-group certificate = 1

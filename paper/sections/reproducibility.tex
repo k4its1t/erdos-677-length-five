@@ -1,0 +1,60 @@
+\section{Certificates and formal verification}\label{sec:repro}
+
+The LaTeX source, Lean project, and computation files are available
+in the companion repository.
+\begin{center}
+\url{https://github.com/k4its1t/erdos-677-length-five}
+\end{center}
+
+The repository's certificate directory has a subdirectory \path{k6/}
+for the length-six computation. Both short-length proofs use exact
+Mordell--Weil group certificates from Magma V2.30-1 with the Minkowski
+class-group bound. The logs and scripts report completeness for the
+required groups. The period and height estimates use Arb directed
+intervals and exact arithmetic for subsequent lattice tests. PARI/GP
+independently checks the length-six ranks and torsion.
+The lengths seven and above use exact arithmetic for continued
+fractions, local expansions, finite-field signs, modular ranks, integer
+enumerations, and resultant factorizations. Arb only enters the extended
+finite-field group-order calculations to enclose the allowable real
+Weil coefficients. The repository instructions give the archived
+outputs and commands for the large computations.
+
+The Lean modules build with Lean 4.36.0 and \texttt{Std}. Selected
+declarations and their scope are as follows.
+
+\begin{itemize}
+\item \texttt{Erdos677LengthFive} verifies the exact defect formula,
+  the overlapping classification, and the complete bounded
+  classification for $n\le10^{30}$, with $m$ unrestricted. It also
+  gives the separate noncollision theorem for the disjoint gaps
+  $5\le m-n\le5\cdot10^{28}$.
+\item In \path{Erdos677LengthFiveGlobal}, the theorem
+  \path{classify_equal} verifies the classification given
+  \path{ContinuedFractionCertificate} and
+  \path{AbelianLogarithmCertificate}. The accompanying document and
+  calculations supply these hypotheses in their respective ranges.
+\item In \path{Erdos677LengthSix}, the theorem \path{classify_equal}
+  verifies the reduction to cubics and the integer filters given
+  \path{IntegralCover}, the covering statement of
+  Theorem~\ref{thm:k6-integral}.
+\item The module \path{Erdos677LengthNineRatioEight} proves the full
+  branch exclusion within the kernel under \path{no_product_ratio_eight}.
+\item The length-seven modules verify algebraic and integer steps
+  including the quartic-approximation constant, local divisibility
+  implication, reciprocal trace, and normalized residue identity.
+  Lean checks the sextic obstruction at modulus $37$ and the septic
+  root table at modulus $1559$. Python verifies the absence of
+  sextic roots at modulus $1559$.
+\item The other modules implement denominator separation, modular
+  tests, transport identities, finite projection constants, and the
+  implication from a prime in the witness rectangle to unequal LCMs.
+  The analytic prime existence, geometric rank arguments, and
+  asymptotic estimates are proved in the manuscript.
+\end{itemize}
+
+\subsection*{Acknowledgment of AI assistance}
+
+OpenAI Codex assisted the mathematical exploration, implementation
+of certificate computations and Lean proofs, and preparation of the
+manuscript.

@@ -1,0 +1,7 @@
+{"ratio": "3/1", "log_prime": 2, "log_pivots": [9, 9, 11, 11, 12, 12], "kernel_rank": 0, "witness_rows": {}, "finite_rank": 0, "torsion_bound": 0, "invariant_rank_lower": 6}
+{"ratio": "6/1", "log_prime": 2, "log_pivots": [8, 9, 9, 9, 9, 11], "kernel_rank": 4, "witness_rows": {"11": [0, 0, 0, 0], "13": [0, 1, 0, 1], "17": [0, 1, 0, 1], "23": [1, 1, 1, 1]}, "finite_rank": 2, "torsion_bound": 0, "invariant_rank_lower": 8}
+{"ratio": "15/1", "log_prime": 2, "log_pivots": [9, 9, 11, 11, 12, 12], "kernel_rank": 0, "witness_rows": {}, "finite_rank": 0, "torsion_bound": 0, "invariant_rank_lower": 6}
+{"ratio": "60/1", "log_prime": 2, "log_pivots": [8, 8, 9, 9, 9, 9], "kernel_rank": 7, "witness_rows": {"11": [0, 0, 0, 0, 0, 1, 1], "23": [1, 1, 0, 0, 1, 1, 0]}, "finite_rank": 2, "torsion_bound": 0, "invariant_rank_lower": 8}
+{"ratio": "15/2", "log_prime": 2, "log_pivots": [8, 9, 9, 9, 9, 11], "kernel_rank": 4, "witness_rows": {"11": [0, 0, 0, 0], "23": [1, 1, 1, 1]}, "finite_rank": 1, "torsion_bound": 0, "invariant_rank_lower": 7}
+{"ratio": "10/3", "log_prime": 2, "log_pivots": [8, 9, 9, 9, 9, 11], "kernel_rank": 4, "witness_rows": {}, "finite_rank": 0, "torsion_bound": 0, "invariant_rank_lower": 6}
+{"ratio": "15/4", "log_prime": 2, "log_pivots": [8, 8, 9, 9, 9, 9], "kernel_rank": 7, "witness_rows": {"13": [1, 0, 0, 1, 0, 0, 1]}, "finite_rank": 1, "torsion_bound": 0, "invariant_rank_lower": 7}

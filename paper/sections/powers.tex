@@ -1,0 +1,181 @@
+\section{Rational-power ratios and finite searches}\label{sec:powers}
+
+The positive root $\alpha=(b/a)^{1/k}$ has degree less than $k$
+exactly when $b/a=(r/s)^g$ for some coprime integers $r>s\ge1$ and
+$g>1$ dividing $k$. Indeed, if its degree is $e<k$, the absolute
+value of the product of the conjugates shows $\alpha^e\in\QQ$.
+Together with $\alpha^k\in\QQ$ this gives the required power with
+$g=k/\gcd(e,k)$. The converse follows from the polynomial of degree
+$k/g$ satisfied by $\alpha$.
+
+\begin{theorem}[Centered Runge cutoff]\label{thm:power-cutoff}
+Assume $k\ge2$, $0\le n<m$, $aP_k(m)=bP_k(n)$, $(a,b)=1$,
+$b\le4^k$, and $b/a=(r/s)^g$ as above. With $h=k/g$,
+\[
+ m<(16k)^{2h+7}.
+\]
+For the ratios allowed by an LCM collision, the earlier coarse
+cutoff $m<(8k)^{4k}$ follows as well.
+\end{theorem}
+
+\begin{proof}
+Use $U_1=2n+k+1$, $V_1=2m+k+1$, and the positive offsets $\rho$ in
+the centered product
+$F_k(Z)=Z^k\prod_{\rho>0}(1-\rho^2/Z^2)$, so $F_k(U_1)=2^kP_k(n)$.
+Put $d=\lfloor h/2\rfloor$, $T_1=2k^2$, $C_1=2^h$. If
+$S(z)=\prod_{\rho>0}(1-\rho^2z)^{1/g}=\sum_{j\ge0}c_jz^j$ is
+the branch with $c_0=1$, Cauchy's estimate on $|z|=1/T_1$ gives
+$|c_j|\le C_1T_1^j$. The denominators through index $j$ divide $g^j j!$.
+Write $A(Z)=\sum_{j=0}^d c_jZ^{h-2j}$ and
+$R(Z)=F_k(Z)^{1/g}-A(Z)$ following the Runge truncation method
+\cite{walsh}.
+
+The first nonzero tail coefficient $c_{j_0}$ has $j_0\le2d+1$.
+Otherwise $B(z)=\sum_{j=0}^d c_jz^j$ agrees with $S$ through that
+order. The coefficients of degrees $d$ through $2d$ in
+$B'+B\sum_{\ell\ge0}\mu_\ell z^\ell$ vanish, where
+$\mu_\ell=g^{-1}\sum_{\rho>0}\rho^{2\ell+2}$ comes from $-S'/S$.
+This puts $(c_d,\ldots,c_0)$ in the kernel of
+$(\mu_{i+j})_{0\le i,j\le d}$. That Hankel matrix is positive
+definite, since it represents sums of squares on more than $d$
+distinct positive values $\rho^2$. This contradicts $c_0=1$.
+
+Let $J=2j_0-h>0$ and let $D_A$ be the common denominator of $A$.
+For $Z^2>32 C_1T_1^{j_0+1}/|c_{j_0}|$ the tail and its derivative
+are controlled by their leading terms. In both series the relative
+error is at most
+$(C_1T_1^{j_0}/|c_{j_0}|)\sum_{u\ge1}(1+2u)(T_1/Z^2)^u<1/2$.
+Thus $R$ has constant sign, $|R(Z)|$ decreases strictly, and
+$|R(Z)|\le2C_1T_1^{j_0}Z^{-J}$. From the product equation,
+$D_A(sA(V_1)-rA(U_1))=D_A(rR(U_1)-sR(V_1))$ is a nonzero integer.
+If also $U_1^J>2C_1T_1^{j_0}D_A(r+s)$ its absolute value is less than one.
+Since $m+1\le4(n+k)\le4U_1$, this gives the branch-specific cutoff
+\begin{equation}\label{eq:power-cutoff-exact}
+ m\le4\max\left(\left\lfloor\sqrt{32C_1 T_1^{j_0+1}/|c_{j_0}|}\right\rfloor+1,
+   \left\lfloor(2C_1T_1^{j_0}D_A(r+s))^{1/J}\right\rfloor+1\right).
+\end{equation}
+For a uniform bound use $j_0\le h+1$, $|c_{j_0}|\ge(2k)^{-j_0}$,
+$D_A\le k^d$, and $r+s\le2\cdot4^h$. If $U_1>(16k)^{2h+6}$,
+these imply leading-term control and bound
+$2C_1T_1^{d+1}D_A(r+s)/U_1<1$. The latter upper-bounds the integer
+using the cruder tail bound $|R(U_1)|\le2C_1T_1^{d+1}/U_1$.
+Hence $m<(16k)^{2h+7}$. For collision ratios no power branch arises
+at $k=2,3$ by the defect budget. At $k\ge4$, $2h+7\le k+7$ gives the
+coarser cutoff.
+\end{proof}
+
+\subsection{Exact enumeration of rational-power branches}
+
+The same symmetric factorization bounds the center slope by
+\begin{equation}\label{eq:power-slope}
+ 0<\alpha-V_1/U_1\le 4k^2/U_1^2 .
+\end{equation}
+For $U_1\ge2k$, integrating the logarithmic derivatives of the
+paired factors improves the right side to
+$4(k^2-1)(\alpha-1)/(9U_1^2)$. This uses
+$\sum_{\rho>0}\rho^2=k(k^2-1)/6$ and $\alpha-\alpha^{-1}\le2(\alpha-1)$.
+An integer $k$th root brackets $\alpha$ by dyadic rationals. On
+each dyadic interval $Q\le U_1<2Q$, we enumerate all primitive
+directions in the slope interval with denominator at most $2Q-1$.
+The enumeration starts with the neighboring Farey fractions spanning
+the left endpoint. A pair $a_1/b_1<c_1/d_1$ with determinant one
+has no intervening fraction of denominator below $b_1+d_1$.
+The successor with denominator at most $N$ is
+$(jc_1-a_1)/(jd_1-b_1)$ with $j=\lfloor(N+b_1)/d_1\rfloor$.
+These two properties give exhaustive enumeration without traversing
+the entire Farey sequence. For a direction $p_1/q_1$, substitute
+$(U_1,V_1)=(tq_1,tp_1)$. The ratio $F_k(tp_1)/F_k(tq_1)$ is strictly
+decreasing for $tq_1>k-1$ and $p_1>q_1$ because each paired factor has
+ratio $1+(\rho^2/q_1^2-\rho^2/p_1^2)/(t^2-ho^2/q_1^2)$.
+This allows exact integer comparisons to locate the only possible
+scale. Then test parity, disjointness and the original equation.
+
+The certificates exclude every rational-power branch allowed by
+$ab\mid\Lambda_k/k$ for $7\le k\le112$, for all starts. There are
+58 branches at $7\le k\le32$ and 1782 at $33\le k\le112$, the latter
+with $104545871$ enumerated directions. The length-nine branch $b/a=8$
+has the stronger Lean theorem $P_9(m)\ne8P_9(n)$ for all $m>n$.
+
+\subsection{Searches with bounded earlier start}\label{sec:finite-search}
+
+The wide and deep computations check complementary ranges.
+\begin{center}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Certificate & Earlier start & Lengths\\
+\midrule
+Wide exact sieve & $n\le3\cdot10^8$ & all $k\ge15$\\
+Deep slope enumeration & $n\le10^{100}$ & $5\le k\le22$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With the known $k\le4$ results, these also exclude all lengths for
+$n\le3\cdot10^8$. In the wide sieve, the necessary conditions
+$k\le n$, $m<5n$, $m>5k$ of \cite[Proposition~22]{danesh} bound the
+search region. The later block cannot contain a prime power that is
+itself one of its terms, as that term would exceed every earlier
+term. For each remaining prime-power-free run, powers in the first
+15 positions of the later block anchor candidate earlier starts.
+A power $q$ dividing a later term requires length at least
+$q-(n\bmod q)$ in the earlier block. Taking the maximum of these
+bounds covers every feasible length, with exact comparison of both
+LCMs on survivors. In the archived complete run the sieve tested
+$1926430544$ anchored pairs and no pair reached exact LCM comparison.
+
+For the deep computation the valuation formula gives each prime's
+defect change relative to $n=0$ as a count of carries
+$(n\bmod q)+(k\bmod q)\ge q$ over its powers $q<k$.
+Enumerating these differences covers every possible ratio. In each
+band $L\le U_1\le H_1$, let $G(Z)=F_k(Z)/Z^k$.
+The $k$th power of the possible slope belongs to
+$[(b/a)G(L),b/a]$. This narrow range bounds an integer linear form
+in $U_1,V_1$ using a nearby rational direction. The program checks
+the enclosing interval with integers, then uses a modular inverse
+to enumerate every lattice point on each permitted line.
+It uses the defect carries and modular product tests before checking
+the full equation, with no upper bound imposed on $m$.
+One length-21 pair reached exact comparison after the initial
+moduli. It fails the product equation modulo 37. All rows have zero
+collisions. Source and outputs for both searches are in
+\path{certificates/uniform/}.
+
+\subsection{Simultaneous finite congruences in admissible branches}
+
+The full range of local congruences can be realized in any admissible
+ratio. Fix $ab\mid\Lambda_k/k$ with $b>a$ and $(a,b)=1$, a finite set
+of primes $S$, and a modulus $Q$. There are arbitrarily large disjoint
+pairs with defect ratio $b/a$, $aP_k(m)\equiv bP_k(n)\bmod Q$, equal
+LCM valuations at $S$, and $M_k(n)\equiv M_k(m)\bmod Q$.
+
+To prove this, fix a prime $p\le k$, put $A=\lfloor\log_p k\rfloor$ and
+$u=v_p(k)$. If $n+i\equiv0\bmod p^A$, then for each layer $p^j\le k$
+the multiples other than $n+i$ are counted among the offsets. Hence
+$v_p(B_k(n))=v_p((i-1)!(k-i)!)$. The possible valuations of
+$\binom{k-1}{i-1}$ are all integers from $0$ through $A-u$.
+In base $p$, a borrow can start at the first digit of $k-1$ below
+$p-1$, in position $u$, and propagate to position $A$.
+Any nonempty borrow run can be shortened by one. For length one
+remove it. In a longer run delay the start if its second digit is
+below $p-1$, or end earlier if the last borrowed digit is nonzero.
+In the remaining case split the run at two consecutive digits
+where a nonzero digit is followed by one below $p-1$.
+This realizes every intermediate borrow count. Choosing the
+defect difference prime by prime and using the Chinese remainder
+theorem gives starts in residue classes with the desired ratio.
+
+Enlarge $S$ to include primes at most $k$ and those in $Q$.
+For each prime $p\in S$ choose the corresponding distinguished
+positions $i,j$ in the obtained classes, arbitrary when $p>k$.
+Writing $c_i=P_k'(-i)$, $c_j=P_k'(-j)$, the ratio gives
+$v_p(ac_j)=v_p(bc_i)=\eta_p$. For $E$ large, set
+$n=-i+p^E$, $m=-j+p^E z$. Then
+\[
+ \frac{aP_k(-j+p^E z)-bP_k(-i+p^E)}{p^{E+\eta_p}}
+\]
+has a linear reduction with unit leading and constant coefficients.
+Its unit root lifts to any required $p$-power. The two LCM valuations
+are both $E$ and the defect ratio is preserved. Apply the Chinese
+remainder theorem simultaneously. To obtain the LCM congruence,
+impose the product congruence modulo $Qa(k-1)!$ before dividing
+by $aB_k(m)=bB_k(n)$. Representatives can be chosen arbitrarily
+large with $m/n\to(b/a)^{1/k}>1$, hence disjoint.
