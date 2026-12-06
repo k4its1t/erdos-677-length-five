@@ -96,6 +96,30 @@ $ab\mid\Lambda_k/k$ for $7\le k\le112$, for all starts. There are
 with $104545871$ enumerated directions. The length-nine branch $b/a=8$
 has the stronger Lean theorem $P_9(m)\ne8P_9(n)$ for all $m>n$.
 
+\begin{corollary}[Global slope-degree exclusion]\label{cor:power-degrees}
+Across all lengths $k\ge1$ and all disjoint pairs $m\ge n+k$, no
+collision occurs in a proper rational-power branch $b/a=(r/s)^g$
+($g\ge2$ dividing $k$) whose slope $\alpha=(b/a)^{1/k}$ has algebraic
+degree $h=k/g\in\{1,\ldots,18\}\cup\{20,22,24\}$. The smallest
+admissible proper rational-power branches not yet excluded have
+$h=19$ ($k=133$, $b/a=128$), $h=21$ ($k=147$, $b/a=128$), and
+$h=23$ ($k=115$, $b/a=32$).
+\end{corollary}
+
+\begin{proof}
+Let $p$ be a prime dividing $rs$. Since $ab\mid\Lambda_k/k$ and
+$p^g\mid b$ (or $a$), we have
+$g\le v_p(\Lambda_k/k)=\lfloor\log_p k\rfloor-v_p(k)\le\lfloor\log_2 k\rfloor$.
+Thus $2^g\le p^g\le k=gh$. For $h\le24$, the inequality $2^g\le24g$
+forces $g\le7$ and hence $k\le7h\le168$. Checking every $k\le168$ with
+$g\mid k$ and $2\le g\le\max_p(\lfloor\log_p k\rfloor-v_p(k))$ leaves
+no admissible branch with $k>112$ for $h\in\{1,\ldots,18\}\cup\{20,22,24\}$.
+For $k\le6$ no proper rational-power ratio satisfies $ab\mid\Lambda_k/k$,
+and all $1840$ admissible branches with $7\le k\le112$ are excluded by the
+centered Runge certificates. This is audited in
+\path{certificates/powers/verify_global_degree_bound.py}.
+\end{proof}
+
 \subsection{Searches with bounded earlier start}\label{sec:finite-search}
 
 The wide and deep computations check complementary ranges.

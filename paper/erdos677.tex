@@ -37,7 +37,7 @@
 
 \title[Equal LCMs of consecutive blocks]{Equal least common multiples of consecutive blocks}
 \author{k4its1t}
-\date{30 November 2026}
+\date{6 December 2026}
 \subjclass[2020]{11D41, 11G30, 11J86, 11N32, 14H40}
 \keywords{Least common multiples, Erd\H{o}s problem 677, integral points, Runge's method, Chebotarev density}
 
@@ -46,21 +46,33 @@
 Let $M_k(n)=\lcmop(n+1,\ldots,n+k)$. Erd\H{o}s asked whether
 $M_k(n)=M_k(m)$ is possible for $m\ge n+k$. We classify every equal-LCM
 pair at lengths five and six by certified abelian and elliptic logarithm
-computations. All the resulting pairs overlap. At length seven we exclude
-$m\le\sevenCutoff$ by an exact continued-fraction calculation and derive
-constraints on every remaining candidate using local expansions and the
-arithmetic of the product curves. A normalized seventh-power difference
-must satisfy three resultant divisibilities. In each of the 22 branches,
-the primes allowed by the resulting root test have natural density
-$0.3529710378\ldots$. We also give a conditional global exclusion at
-length seven under one explicit radical inequality. For arbitrary length
-we obtain separation inequalities and an upper bound
+computations, and we classify all overlapping pairs at lengths seven and
+eight. All the resulting pairs at lengths five and six overlap. At length
+seven we exclude $m\le\sevenCutoff$ by an exact continued-fraction
+calculation and derive constraints on every remaining candidate using
+local expansions and the arithmetic of the product curves. A normalized
+seventh-power difference must satisfy three resultant divisibilities.
+In each of the 22 branches, the primes allowed by the resulting root test
+have natural density $0.3529710378\ldots$. We also give a conditional
+global exclusion at length seven under one explicit radical inequality.
+At length eight we exclude every disjoint pair with $m\le10^{1000}$ via
+a quartic Worley continued-fraction search across all 13 branches,
+establish the $V_4$-isogeny splitting, $\End_{\overline{\QQ}}\Jac(E_{b/a})=\ZZ$,
+Picard number one, and $p$-adic Mordell--Weil rank bounds for the
+octics and quartic quotients, and prove exact Chebotarev densities
+$8463/32768$ and $1475103/8388608$ for the resultant and joint prime
+tests with simultaneous exclusions at $73$ and $149$. We unify the
+length-seven and length-eight fourth-order reductions inside an infinite
+Pell family $k^2-3t^2=1$. For arbitrary length we obtain separation
+inequalities and an upper bound
 $X\exp(-c(\log X)^{1/6}(\log\log X)^{5/6})$ for the number of later
 starts $m\le X$ admitting the stronger divisibility $M_k(m)\mid M_k(n)$,
 up to an absolute factor. A centered Runge calculation excludes the
-rational-power branches for $7\le k\le112$. Lean verifies the algebraic
-reductions and selected finite statements. The numerical and geometric
-certificates are provided separately as reproducible code and data.
+rational-power branches for $7\le k\le112$, ruling out all proper
+rational-power slope degrees $h\in\{1,\ldots,18\}\cup\{20,22,24\}$
+across every length $k\ge1$. Lean verifies the algebraic reductions and
+selected finite statements. The numerical and geometric certificates are
+provided separately as reproducible code and data.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -116,9 +128,15 @@ Theorem~\ref{thm:conditional}. The length-seven noncollision statement and
 the unrestricted conjecture remain open in this work.
 
 For general $k$, some conclusions apply already to the one-sided condition
-$M_k(m)\mid M_k(n)$. Section~\ref{sec:uniform} distinguishes that condition
-from equality in each statement. Section~\ref{sec:powers} gives a uniform
-cutoff for rational-power product ratios and describes the complete finite
+$M_k(m)\mid M_k(n)$. Section~\ref{sec:k8} extends the fourth-order
+reduction, curve geometry, Frobenius sieve, and overlapping
+classification to length eight ($m\le10^{1000}$), and
+Section~\ref{sec:pell} embeds both length seven and length eight inside
+the Pell family $k^2-3t^2=1$. Section~\ref{sec:uniform} distinguishes the
+one-sided condition from equality in each statement.
+Section~\ref{sec:powers} gives a uniform cutoff for rational-power
+product ratios, proves the global slope-degree exclusion
+Corollary~\ref{cor:power-degrees}, and describes the complete finite
 enumerations and their scopes. Section~\ref{sec:repro} records what runs in
 Lean and what is checked with external exact or interval arithmetic.
 
@@ -126,6 +144,8 @@ Lean and what is checked with external exact or interval arithmetic.
 \input{sections/length-five}
 \input{sections/length-six}
 \input{sections/length-seven}
+\input{sections/length-eight}
+\input{sections/pell-family}
 \input{sections/uniform}
 \input{sections/powers}
 \input{sections/reproducibility}

@@ -1,0 +1,286 @@
+\section{Overlapping classifications and length eight}\label{sec:k8}
+
+\subsection{Complete classification of overlapping pairs at lengths seven and eight}
+
+Write $\Lambda_j=\lcmop(1,\ldots,j)$. An overlapping equal-LCM pair
+$M_k(n)=M_k(n+d)$ with $1\le d<k$ is governed by an elementary
+divisibility bound.
+
+\begin{proposition}[Overlapping pairs at lengths seven and eight]\label{thm:overlaps}
+If $M_k(n)=M_k(n+d)$ with $0\le n$ and $1\le d<k$, then
+$n+k+r\mid\Lambda_{k+d-1}$ for every $1\le r\le d$. For $k=7,8$ and
+$0\le n<m<n+k$, the following table lists all overlapping equalities
+$M_k(n)=M_k(m)$.
+\begin{center}
+\begin{tabular}{c r r r c c r r r}
+\toprule
+$k$ & $n$ & $m$ & $M_k(n)$ & \quad & $k$ & $n$ & $m$ & $M_k(n)$\\
+\midrule
+7 & 2 & 3 & 2\,520 & & 8 & 1 & 2 & 2\,520\\
+7 & 4 & 5 & 27\,720 & & 8 & 3 & 4 & 27\,720\\
+7 & 6 & 7 & 360\,360 & & 8 & 5 & 6 & 360\,360\\
+7 & 13 & 14 & 1\,627\,920 & & 8 & 5 & 7 & 360\,360\\
+7 & 20 & 21 & 124\,324\,200 & & 8 & 6 & 7 & 360\,360\\
+7 & 27 & 28 & 564\,859\,680 & & 8 & 11 & 12 & 21\,162\,960\\
+7 & 34 & 35 & 944\,241\,480 & & 8 & 19 & 20 & 124\,324\,200\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $M_8(5)=M_8(6)=M_8(7)=360\,360$ is an overlapping triple,
+and every remaining equal-LCM pair at lengths seven and eight is
+disjoint.
+\end{proposition}
+
+\begin{proof}
+Every prime power $p^e\mid(n+k+r)$ ($1\le r\le d$) divides
+$M_k(n+d)=M_k(n)$, hence divides $n+i$ for some $1\le i\le k$.
+Therefore $p^e\mid(k+r-i)\in[1,k+d-1]$, so $n+k+r\mid\Lambda_{k+d-1}$.
+Enumerating the divisors of $\Lambda_{k+d-1}$ for each $1\le d<k$ and
+testing exact LCM equality yields the seven pairs at $k=7$ and the
+seven pairs at $k=8$, as verified in
+\path{certificates/overlaps/classify_overlaps.py}.
+\end{proof}
+
+\subsection{Fourth-order reduction and finite exclusion at length eight}
+
+For length eight, put $U=2n+9$, $V=2m+9$, $u=(U^2-21)/4=n^2+9n+15$,
+and $v=(V^2-21)/4=m^2+9m+15$. Setting
+\[
+ H_8(t)=(t+5)(t+3)(t-1)(t-7)=t^4-42t^2-64t+105,
+\]
+and $Q_4(s)=(s-1)(s-9)(s-25)(s-49)=s^4-84s^3+1974s^2-12916s+11025$,
+pairing symmetric offsets yields $P_8(n)=H_8(u)$ and
+$2^8P_8(n)=Q_4(U^2)$. By \eqref{eq:ratio-budget}, any collision satisfies
+$aP_8(m)=bP_8(n)$ with $b>a\ge1$, $(a,b)=1$, and
+$ab\mid\Lambda_8/8=105=3\cdot5\cdot7$. There are $13$ admissible branches:
+\[
+ \frac{b}{a}\in\Bigl\{3,5,7,15,21,35,105,\frac{5}{3},\frac{7}{3},
+ \frac{35}{3},\frac{7}{5},\frac{21}{5},\frac{15}{7}\Bigr\}.
+\]
+Since $105$ is squarefree, both $\alpha=(b/a)^{1/8}$ and
+$\theta=\alpha^2=(b/a)^{1/4}$ have full degrees eight and four in every
+branch. Write $D=\gcd(u,v)$ and $v/u=p/q$ in lowest terms, so
+$u=Dq$, $v=Dp$, and $\Delta_8=bq^4-ap^4>0$.
+
+\begin{theorem}[Length-eight finite exclusion]\label{thm:k8-cutoff}
+There is no disjoint length-eight collision with $m\le10^{1000}$.
+\end{theorem}
+
+\begin{proof}
+Direct binary search over $m\ge n+8$ for $0\le n\le100$ rules out
+every small start using the strict monotonicity of $H_8(v)$ for
+$v\ge6$. For $n\ge6$ we have $u\ge105$. Taking the logarithmic
+derivative of $H_8(t)/t^4$ gives
+\[
+ t\frac{d}{dt}\log\frac{H_8(t)}{t^4}
+ =\sum_{\rho\in\{-5,-3,1,7\}}\frac{\rho^2}{t(t-\rho)}>0\qquad(t>7).
+\]
+Since $\sum\rho^2=84$ and $t-\rho\ge(14/15)t$ for $t\ge105$, integrating
+from $u$ to $v$ yields $1<v/u<\theta$ and
+\[
+ \log\frac{\theta}{v/u}<\frac{1}{4}\int_u^\infty\frac{90}{t^3}\,dt
+ =\frac{45}{4u^2},
+\]
+so $0<\theta-p/q<12\theta/(D^2q^2)\le K/q^2$ with $K=\lceil12\theta\rceil\le39$.
+
+For $m\le10^{1000}$, we have $q\le u\le Q=(10^{1000})^2+9\cdot10^{1000}+15$. Certified
+exact integer brackets $ac^4<bB^4<a(c+1)^4$ with
+$B=2^{2\operatorname{bitlength}(Q)+128}$ determine the common
+continued-fraction prefix of $\theta$ until $q_i>Q$ (at most $3935$
+terms per branch). For each convergent $q_i\le q<q_{i+1}$, Worley's
+consecutive-convergent parametrization $(p,q)=r_1(p_i,q_i)+s_1(p_{i-1},q_{i-1})$
+satisfies $v|v-s_1A_2|/A_2<K$ with $v=q/q_i\in[1,A_2)$ and
+$A_2=\alpha_{i+1}+q_{i-1}/q_i$, bounding $|s_1|<K$ and restricting
+$(r_1,s_1)$ to $O(K\log K)$ pairs (plus the two end intervals
+$r_1<2K$ and $r_1>a_{i+1}-2K$ when $s_1=1$). For every surviving
+primitive direction, $D$ solves
+$\Delta_8 D^4=42(bq^2-ap^2)D^2+64(bq-ap)D-105(b-a)$ uniquely above the
+turning point and is tested by exact integer arithmetic. Across all
+$13$ branches ($1{,}279{,}312$ directions checked), only the three
+overlapping equal-LCM pairs $(11,12)$, $(19,20)$, $(6,7)$ with
+$u\ge105$ and one overlapping product equality $3P_8(28)=5P_8(26)$
+appear on the curves, and zero disjoint collisions exist. This is
+certified by \path{certificates/k8/search_k8_quartic.py}.
+\end{proof}
+
+\subsection{Geometry and Mordell--Weil ranks of the length-eight curves}
+
+Let $C_{b/a}$ be the projective plane octic $aQ_4(V^2)=bQ_4(U^2)$ and
+let $V_4=\langle\sigma_1,\sigma_2\rangle$ act via
+$\sigma_1(U,V)=(-U,V)$ and $\sigma_2(U,V)=(U,-V)$. Its quotient
+$E_{b/a}=C_{b/a}/V_4$ is the smooth plane quartic $aH_8(v)=bH_8(u)$.
+
+\begin{theorem}[Length-eight geometry and ranks]\label{thm:k8-geometry}
+In each of the $13$ admissible branches:
+\begin{enumerate}
+\item $C_{b/a}$ is a smooth plane octic of genus $21$, and $E_{b/a}$ is
+  a smooth plane quartic of genus $3$.
+\item $\Jac(C_{b/a})$ splits up to isogeny over $\QQ$ as
+  $\Jac(E_{b/a})\times A_1\times A_2\times A_3$, where
+  $\dim\Jac(E_{b/a})=3$ and $\dim A_1=\dim A_2=\dim A_3=6$. All four
+  factors are geometrically simple and pairwise geometrically
+  non-isogenous.
+\item $\End_{\overline{\QQ}}\Jac(E_{b/a})=\ZZ$ and the geometric
+  N\'eron--Severi rank of $\Jac(E_{b/a})$ equals $1$. Furthermore
+  $\operatorname{Aut}_{\overline{\QQ}}(E_{b/a})=\{1\}$ and
+  $\operatorname{Aut}_{\overline{\QQ}}(C_{b/a})=V_4$.
+\item The Mordell--Weil ranks satisfy $\rank\Jac(E_{b/a})(\QQ)\ge3$,
+  $\rank A_1(\QQ)\ge3$, $\rank A_2(\QQ)\ge3$, $\rank A_3(\QQ)\ge4$, and
+  hence $\rank\Jac(C_{b/a})(\QQ)\ge13$.
+\end{enumerate}
+In particular, both classical Chabauty ($r<g=3$) and standard quadratic
+Chabauty ($r<g+\rho-1=3$) fail on $E_{b/a}$.
+\end{theorem}
+
+\begin{proof}
+The critical values of $Q_4(Z^2)$ are $Q_4(0)=11025$ together with the
+roots of
+\[
+ \Res_s(Q_4'(s)/4,Q_4(s)-S)=-(S^3+145152S^2-3567255552S-78275778969600).
+\]
+For every branch, $p=11$ satisfies $p\nmid ab(b-a)$ and coprimality of
+$(S-11025)R_{Q_4}(S)$ with its $(b/a)$-dilate modulo $p$, certifying
+smoothness of both $C_{b/a}$ (genus $21$) and $E_{b/a}$ (genus $3$).
+Under $V_4$, the $21$-dimensional space $H^0(\Omega^1_{C_{b/a}})$
+splits by parity of the exponents $(i,j)$ of $U^{i-1}V^{j-1}\,dV/(bP_8^{*\prime}(U))$
+into the invariant block $(0,0)$ of dimension $3$ (pullback from $E_{b/a}$)
+and three complementary blocks $(0,1),(1,0),(1,1)$ of dimension $6$,
+corresponding to $A_1,A_2,A_3$. For every branch and each of the four
+blocks, \path{certificates/k8/geometry_k8.py} exhibits a good prime
+$p\le157$ at which the Hasse--Witt characteristic polynomial $h(T)$ has
+$h(0)\ne0$, is irreducible over $\FF_p$, and satisfies the Howe--Zhu
+root-quotient criterion \cite{howezhu} for $\varphi(e)\le2d(2d-1)$
+($30$ for $d=3$ and $132$ for $d=6$), proving absolute simplicity.
+For each branch it also exhibits an ordinary good prime $p\le29$ at
+which the characteristic polynomials of the $B_{6,\mathrm{pair}}$-th
+powers ($B_{6,\mathrm{pair}}=\lcmop\{e:\varphi(e)\le144\}$) of the
+three $6\times6$ Hasse--Witt matrices are pairwise distinct modulo $p$,
+ruling out geometric isogenies among $A_1,A_2,A_3$.
+
+For~(3), point counts on $E_{b/a}$ over $\FF_p,\FF_{p^2},\FF_{p^3}$ at
+two good primes $p_1<p_2\le19$ determine the degree-$6$ Weil
+polynomials $f_{p_i}(T)$ via Newton identities (cross-checked modulo
+$p_i$ against the $(0,0)$ Hasse--Witt polynomial). Both $f_{p_i}$ are
+irreducible over $\QQ$ and ordinary with no root-of-unity ratio among
+distinct roots ($\varphi(e)\le30$). Their real cubic polynomials
+$g_{p_i}(\tau)$ ($\tau=\pi_{p_i}+p_i/\pi_{p_i}$) have discriminants in
+distinct square classes, so $\End^0_{\overline{\QQ}}(\Jac(E_{b/a}))^+=\QQ$.
+Because $[\QQ(\tau):\QQ]=3$ is odd, if $\End^0_{\overline{\QQ}}(\Jac(E_{b/a}))$
+were an imaginary quadratic field $\QQ(\sqrt{d})$, then
+$\operatorname{Nm}_{\QQ(\tau)/\QQ}(\tau^2-4p_i)$ would belong to the
+square class of $d^3\equiv d\pmod{(\QQ^\times)^2}$ at both primes.
+In every branch the certificate verifies that the product of these two
+norms is not a rational square, forcing $\End_{\overline{\QQ}}\Jac(E_{b/a})=\ZZ$
+and Picard number $\rho=1$. Since $E_{b/a}$ is a smooth plane quartic,
+its canonical model in $\mathbb{P}^2$ is faithful, and
+$\operatorname{Aut}(\Jac(E_{b/a}))=\{\pm1\}$ acts trivially on
+$\mathbb{P}(H^0(\Omega^1)^*)$, so
+$\operatorname{Aut}_{\overline{\QQ}}(E_{b/a})=\{1\}$. Since
+$\Jac(C_{b/a})$ decomposes into four pairwise geometrically
+non-isogenous simple factors, any automorphism of $C_{b/a}$ commutes
+with $V_4$ and descends to $\{1\}$ on $E_{b/a}$, giving
+$\operatorname{Aut}_{\overline{\QQ}}(C_{b/a})=V_4$.
+
+For~(4), \path{certificates/k8/ranks_k8.py} evaluates certified $3$-adic
+abelian logarithms on $E_{b/a}$ along the analytic disks centered at
+$u=9$ ($v_3(Q_4'(9))=0$, $h_1=1$) connecting $(9,1)\to(9,25)$,
+$(9,1)\to(9,49)$ and their row transposes $(1,9)\to(25,9)$,
+$(1,9)\to(49,9)$. Because $v_3(Q_4(9+3x)/3)=(0,2,3,3)$ and
+$v_3(Q_4(s+dt)/3)\ge2$ for $s,s'\in\{1,25,49\}$, the inverse series
+$x(Z(t))$ has $v_3(Z(t))\ge1$ and $v_3(g_n)\ge n-1$, giving exponential
+$3$-adic convergence ($v_3(\text{tail})\ge45$ at truncation degree $25$).
+In all $13$ branches a $3\times3$ minor has valuation at most $17$,
+certifying $\rank\Jac(E_{b/a})(\QQ)\ge3$. On $C_{b/a}$, $5$-adic disks
+centered at $r=\pm1$ ($v_5(P_8^{*\prime}(\pm1))=0$, $h_1=1$) connecting
+$(-7,3),(-3,7),(-5,5)$ and row transposes have $v_5(g_n)\ge n-1$ and
+$v_5(Z(t))\ge0$. Minimal-valuation pivot elimination at degree $40$
+($v_5(\text{tail})\ge35$) finds pivots of valuation at most $8$ of
+ranks $(3,3,4)$ on $(A_1,A_2,A_3)$ across all $13$ branches, giving
+$\rank\Jac(C_{b/a})(\QQ)\ge3+3+3+4=13$.
+\end{proof}
+
+\subsection{Resultant prime-divisor sieve and Chebotarev density at length eight}
+
+Define the polynomials
+\begin{align*}
+ C_8(z,u)&=42z^2(z+1)u^2+64z(z^2+z+1)u-105(z^3+z^2+z+1),\\
+ K_8(t,w)&=42w^2+64(t+1)w-105t(t+2),\\
+ F_{a,b}^{(8)}(t)&=ab(t^4-4t^2+2)-(a^2+b^2),
+\end{align*}
+and take the primitive integer parts of the resultants
+\[
+ S_{a,b}^{(8)}(U)=\Res_z\bigl(az^4-b,\,16C_8(z,(U^2-21)/4)\bigr),\qquad
+ R_{a,b}^{(8)}(w)=\Res_t\bigl(F_{a,b}^{(8)}(t),\,K_8(t,w)\bigr).
+\]
+
+\begin{theorem}[Length-eight resultant sieve and joint Galois group]\label{thm:k8-residues}
+Every length-eight collision satisfies
+\[
+ \Delta_8\mid B_*^{(8)}\gcd\bigl(S_{a,b}^{(8)}(U),S_{b,a}^{(8)}(V),R_{a,b}^{(8)}(u+v)\bigr)
+\]
+for an explicit constant $B_*^{(8)}$ divisible only by $b-a$ and primes
+$\le7$. For each of the $13$ branches, $S_{a,b}^{(8)}$ and $R_{a,b}^{(8)}$
+are irreducible of degrees $16$ and $8$. The splitting field $N_{\mathrm{joint}}$
+of the simultaneous local system $az^4=b$, $C_8(z,u)=0$, $U^2=4u+21$,
+$V^2=4zu+21$ over $\QQ$ has full Galois group
+\[
+ \Gal(N_{\mathrm{joint}}/\QQ)\cong(W_J)^4\rtimes D_4,\qquad
+ W_J=(C_2)^4\rtimes S_2,\qquad |G|=2^{23}=8\,388\,608.
+\]
+Consequently, away from finitely many exceptions, primes dividing $\Delta_8$
+have natural density
+\[
+ \delta_8^{(U)}=\frac{8\,463}{32\,768}=0.2582702636\ldots
+\]
+in the single-variable $S_{a,b}^{(8)}(U)$ root test, and
+\[
+ \delta_8^{\mathrm{joint}}=\frac{1\,475\,103}{8\,388\,608}=0.1758459806\ldots
+\]
+in the joint $(U,V)$ root test. In particular, $73$ is excluded in all
+$13$ branches by the joint test, and $149$ is unramified and excluded in
+all $13$ branches already by the single-variable $S_{a,b}^{(8)}(U)$ test,
+yielding a positive-density set of primes excluded simultaneously across
+all $13$ branches.
+\end{theorem}
+
+\begin{proof}
+The identities $H_8(zu)-z^4H_8(u)=(z-1)C_8(z,u)$,
+$(z+1)C_8(z,u)=z^2K_8(z+z^{-1},(z+1)u)$, and
+$(z+z^{-1})^4-4(z+z^{-1})^2+2=z^4+z^{-4}$ give
+$a(p-q)q^3C_8(p/q,u)=\Delta_8H_8(u)$ and the stated resultant
+divisibilities exactly as in Theorem~\ref{thm:residues}; the resultant
+contents in \path{certificates/k8/verify_residues_k8.py} have prime
+factors only in $\{2,3,5,7\}$, and irreducibility of degrees $16$ and
+$8$ is certified modulo explicit primes $p\le269$.
+
+Over $E=\QQ(z_0,i)$ ($\Gal(E/\QQ)\cong D_4$ acting on the four roots
+$z_0,iz_0,-z_0,-iz_0$ of $az^4=b$), each fiber determines a $2$-group
+$W_J=(C_2)^4\rtimes S_2$ of order $32$ acting on $(\pm U_1,\pm U_2,\pm V_1,\pm V_2)$.
+The Frattini subgroup $\Phi(W_J)=W_J^2[W_J,W_J]$ has order $4$, so
+$W_J/\Phi(W_J)\cong(C_2)^3$ is detected by the three quadratic characters
+$(\Delta_u,\operatorname{Nm}(4u+21),\operatorname{Nm}(4zu+21))$.
+Hence $(W_J)^4/\Phi((W_J)^4)\cong(\FF_2)^{12}$. In every branch,
+\path{certificates/k8/verify_residues_k8.py} exhibits completely split
+primes $p\equiv1\pmod4$ whose $D_4$-orbits of $12$-bit sign vectors
+have $\FF_2$-rank $12$. By Burnside's basis theorem for finite
+$2$-groups, $\Gal(N_{\mathrm{joint}}/E)=(W_J)^4$ and
+$\Gal(N_{\mathrm{joint}}/\QQ)=(W_J)^4\rtimes D_4$.
+
+Inside $W_8=(C_2)^2\rtimes S_2$ the fixed-$U$-root proportion is
+$q_U=\frac{1}{2}\cdot\frac{3}{4}=\frac{3}{8}$, while inside $W_J$ the
+joint $(U,V)$-solvable proportion is
+$q_J=\frac{1}{2}(1-(3/4)^2)=\frac{7}{32}$. In $D_4$, five elements
+fix no $z_j$, two reflections fix two $z_j$, and the identity fixes all
+four, giving
+\[
+ \delta_8^{(U)}=\frac{2(1-(5/8)^2)+(1-(5/8)^4)}{8}=\frac{8\,463}{32\,768},\qquad
+ \delta_8^{\mathrm{joint}}=\frac{2(1-(25/32)^2)+(1-(25/32)^4)}{8}
+ =\frac{1\,475\,103}{8\,388\,608}.
+\]
+The primes $73$ and $149$ satisfy $149,73\nmid105(b-a)$ in all $13$
+branches; $73$ fails the joint test everywhere, and at $149$ every
+$S_{a,b}^{(8)},S_{b,a}^{(8)},R_{a,b}^{(8)}$ is squarefree of full degree
+with no root of $S_{a,b}^{(8)}$. Just as in Theorem~\ref{thm:residues},
+Hensel lifting shows that any allowed prime outside the finite
+exception set admits compatible $\ZZ_\ell$-solutions at every power.
+\end{proof}

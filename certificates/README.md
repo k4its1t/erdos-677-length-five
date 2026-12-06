@@ -84,6 +84,22 @@ python certificates/k7/radical/Erdos677RadicalConstants.py
 python certificates/k7/frobenius/verify_residues.py
 ```
 
+## Length eight, overlaps, Pell family, and global slope degrees
+
+All scripts below use only the Python 3.12 standard library (no third-party packages required):
+
+```sh
+python3.12 certificates/k8/geometry_k8.py
+python3.12 certificates/k8/ranks_k8.py
+python3.12 certificates/k8/verify_residues_k8.py
+python3.12 certificates/k8/search_k8_quartic.py --digits 1000
+python3.12 certificates/overlaps/classify_overlaps.py
+python3.12 certificates/pell/verify_pell_family.py
+python3.12 certificates/powers/verify_global_degree_bound.py
+```
+
+These verify the 13 length-eight branches (smoothness, $V_4$-splitting, pairwise non-isogeny, $\End_{\overline{\QQ}}\Jac(E_{b/a})=\ZZ$, Picard number one, $3$-adic and $5$-adic Mordell--Weil ranks, Burnside-basis Galois group $(W_J)^4\rtimes D_4$, Chebotarev densities, forbidden primes $73$ and $149$, and Worley quartic exclusion up to $m\le10^{1000}$), the complete overlapping pairs for $5\le k\le8$, the Pell family $k^2-3t^2=1$, and the global exclusion of proper rational-power slope degrees $h\in\{1,\ldots,18\}\cup\{20,22,24\}$.
+
 ## Rational-power branches and finite searches
 
 ```sh

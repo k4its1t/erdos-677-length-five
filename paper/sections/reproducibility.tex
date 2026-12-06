@@ -17,8 +17,13 @@ The lengths seven and above use exact arithmetic for continued
 fractions, local expansions, finite-field signs, modular ranks, integer
 enumerations, and resultant factorizations. Arb only enters the extended
 finite-field group-order calculations to enclose the allowable real
-Weil coefficients. The repository instructions give the archived
-outputs and commands for the large computations.
+Weil coefficients. The length-eight certificates in \path{certificates/k8/},
+the overlapping classification in \path{certificates/overlaps/}, the Pell
+family verifier in \path{certificates/pell/}, and the global slope-degree
+audit in \path{certificates/powers/verify_global_degree_bound.py} run
+purely in the Python 3.12 standard library with assertions enabled. The
+repository instructions give the archived outputs and commands for the
+large computations.
 
 The Lean modules build with Lean 4.36.0 and \texttt{Std}. Selected
 declarations and their scope are as follows.
